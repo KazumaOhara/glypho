@@ -434,7 +434,8 @@ textarea:focus-visible {
 
 .ra-tok-ruby {
   font-size: 11px;
-  line-height: 1.15;
+  line-height: 13px;
+  height: 13px;
   margin-top: 2px;
   max-width: 68px;
   overflow: hidden;
@@ -442,7 +443,6 @@ textarea:focus-visible {
   white-space: nowrap;
   color: var(--accent);
   font-weight: 500;
-  min-height: 0;
 }
 
 .ra-tok.tag-1 .ra-tok-ruby { color: var(--tag-1); }
@@ -463,6 +463,8 @@ textarea:focus-visible {
 
 .ra-tok-compact .ra-tok-ruby {
   font-size: 10px;
+  line-height: 12px;
+  height: 12px;
   max-width: 52px;
 }
 
@@ -1474,17 +1476,48 @@ textarea:focus-visible {
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
-.ra-insp-close { display: none; }
-.ra-sheet-scrim { display: none; }
+.ra-insp-head {
+  order: 1;
+}
 
-/* ── Responsive (< 900px Mobile / Tablet) ────────────────────────────────── */
+.ra-insp-bar {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ra-inspector-empty + .ra-insp-bar {
+  display: none;
+}
+
+.ra-insp-bar-glyph {
+  display: none;
+}
+
+.ra-insp-details-btn {
+  display: none;
+}
+
+.ra-insp-details {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ra-insp-mobile-tags {
+  display: none;
+}
+
+/* ── Responsive (< 900px Mobile / Tablet / Side-pane) ────────────────────── */
 @media (max-width: 900px) {
   .ra-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .ra-main {
-    padding: 16px 14px 80px;
+    padding: 16px 14px 104px;
   }
 
   .ra-doc {
@@ -1492,58 +1525,107 @@ textarea:focus-visible {
   }
 
   .ra-inspector {
-    display: none;
-    position: absolute;
-    left: var(--insp-left, 10px);
-    top: var(--insp-top, 110px);
-    right: auto;
-    bottom: auto;
-    width: min(352px, calc(100% - 20px));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
     height: auto;
-    max-height: 460px;
-    overflow-y: auto;
+    max-height: none;
+    overflow: visible;
     z-index: 55;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius-lg);
-    padding: 16px 16px 18px;
-    gap: 12px;
-    box-shadow: var(--shadow);
+    border-left: 0;
+    border-top: 1px solid var(--hairline-strong);
+    border-radius: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 0;
+    background: var(--bg-subtle);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
   }
 
-  .ra-inspector.is-open {
+  .ra-inspector-empty {
+    display: none;
+  }
+
+  .ra-inspector-empty + .ra-insp-bar {
     display: flex;
-    animation: raPopIn 140ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  @keyframes raPopIn {
-    from { opacity: 0; transform: translateY(-4px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  .ra-insp-head {
+    display: none;
   }
 
-  .ra-insp-glyph-box {
-    width: 68px;
-    height: 68px;
+  .ra-insp-bar {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
   }
 
-  .ra-insp-glyph-box .ra-svg-xl {
-    width: 50px;
-    height: 50px;
+  .ra-insp-mobile-tags {
+    display: flex;
   }
 
-  .ra-occ-list {
-    max-height: 150px;
+  .ra-insp-bar-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background: var(--slot);
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+    flex-shrink: 0;
   }
 
-  .ra-insp-close {
+  .ra-insp-bar-glyph.is-empty {
+    opacity: 0.45;
+  }
+
+  .ra-insp-bar-glyph.tag-1 { border-color: var(--tag-1); background: var(--tag-1-soft); }
+  .ra-insp-bar-glyph.tag-2 { border-color: var(--tag-2); background: var(--tag-2-soft); }
+  .ra-insp-bar-glyph.tag-3 { border-color: var(--tag-3); background: var(--tag-3-soft); }
+  .ra-insp-bar-glyph.tag-4 { border-color: var(--tag-4); background: var(--tag-4-soft); }
+  .ra-insp-bar-glyph.tag-5 { border-color: var(--tag-5); background: var(--tag-5-soft); }
+
+  .ra-insp-bar .ra-note-input {
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+
+  .ra-insp-details-btn {
     display: inline-flex;
   }
 
-  .ra-sheet-scrim.is-open {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 50;
-    background: rgba(0, 0, 0, 0.32);
+  .ra-insp-details {
+    display: none;
+  }
+
+  .ra-inspector.is-expanded .ra-insp-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 44vh;
+    overflow-y: auto;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ra-insp-details .ra-insp-section {
+    padding-top: 10px;
+  }
+
+  .ra-insp-details .ra-insp-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ra-occ-list {
+    max-height: 140px;
   }
 
   .ra-grid-3 { grid-template-columns: minmax(0, 1fr); }
@@ -3970,6 +4052,10 @@ function mountRosettaArchive(root) {
     if (box && selectedGlyph === id) {
       for (const n of TAG_NUMS) box.classList.toggle(`tag-${n}`, tag === n);
     }
+    const barGlyph = root.querySelector('.ra-insp-bar-glyph');
+    if (barGlyph && selectedGlyph === id) {
+      for (const n of TAG_NUMS) barGlyph.classList.toggle(`tag-${n}`, tag === n);
+    }
   }
 
   function setLinkedHighlight(id) {
@@ -4277,19 +4363,17 @@ function mountRosettaArchive(root) {
       </main>`;
   }
 
-  function renderInspector(unlockedCount) {
-    const scrimCls = sheetOpen && selectedGlyph ? 'ra-sheet-scrim is-open' : 'ra-sheet-scrim';
-    const asideCls = sheetOpen && selectedGlyph ? 'ra-inspector is-open' : 'ra-inspector';
-
+  function renderInspectorInner(unlockedCount) {
     if (!selectedGlyph || !GLYPH_MAP[selectedGlyph]) {
       return `
-        <div class="${scrimCls}" data-action="dismiss-inspector"></div>
-        <aside class="${asideCls}">
-          <div class="ra-inspector-empty">
-            ${renderGlyphSvg('observe', 'ra-svg-xl')}
-            ${renderGlyphSvg('qmark', 'ra-svg-lg')}
-          </div>
-        </aside>`;
+        <div class="ra-inspector-empty">
+          ${renderGlyphSvg('observe', 'ra-svg-xl')}
+          ${renderGlyphSvg('qmark', 'ra-svg-lg')}
+        </div>
+        <div class="ra-insp-bar">
+          <span class="ra-insp-bar-glyph is-empty">${renderGlyphSvg('observe', 'ra-svg-sm')}</span>
+          <input type="text" class="ra-note-input" data-role="note-input" value="" disabled autocomplete="off" spellcheck="false" />
+        </div>`;
     }
 
     const g = GLYPH_MAP[selectedGlyph];
@@ -4315,25 +4399,17 @@ function mountRosettaArchive(root) {
     }).join('');
 
     return `
-      <div class="${scrimCls}" data-action="dismiss-inspector"></div>
-      <aside class="${asideCls}">
-        <div class="ra-insp-head">
-          <div class="ra-insp-glyph-box ${tag ? `tag-${tag}` : ''}">
-            ${renderGlyphSvg(g.id, 'ra-svg-xl')}
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-            <button type="button" class="ra-icon-btn ra-insp-close" data-action="close-inspector">${ICON_CLOSE}</button>
-            <div class="ra-tags-row">${tagDots}</div>
-          </div>
+      <div class="ra-insp-head">
+        <div class="ra-insp-glyph-box ${tag ? `tag-${tag}` : ''}">
+          ${renderGlyphSvg(g.id, 'ra-svg-xl')}
         </div>
+        <div class="ra-tags-row">${tagDots}</div>
+      </div>
 
-        <div class="ra-insp-section">
-          <div class="ra-note-row">
-            ${ICON_PEN}
-            <input type="text" class="ra-note-input" data-role="note-input" value="${escapeHtml(note)}" autocomplete="off" spellcheck="false" />
-          </div>
+      <div class="ra-insp-details">
+        <div class="ra-insp-section ra-insp-mobile-tags">
+          <div class="ra-tags-row">${tagDots}</div>
         </div>
-
         <div class="ra-insp-section">
           <div class="ra-ch-row" style="gap:6px;color:var(--ink-muted);">
             ${renderGlyphSvg('ui_lexicon', 'ra-svg-xs')}
@@ -4341,7 +4417,6 @@ function mountRosettaArchive(root) {
           </div>
           <div class="ra-def-box">${defHtml}</div>
         </div>
-
         <div class="ra-insp-section">
           <div class="ra-ch-row" style="gap:6px;color:var(--ink-muted);">
             ${renderGlyphSvg('observe', 'ra-svg-xs')}
@@ -4349,7 +4424,20 @@ function mountRosettaArchive(root) {
           </div>
           <div class="ra-occ-list">${occHtml}</div>
         </div>
-      </aside>`;
+      </div>
+
+      <div class="ra-insp-bar">
+        <span class="ra-insp-bar-glyph ${tag ? `tag-${tag}` : ''}">${renderGlyphSvg(g.id, 'ra-svg-sm')}</span>
+        <input type="text" class="ra-note-input" data-role="note-input" value="${escapeHtml(note)}" autocomplete="off" spellcheck="false" />
+        <button type="button" class="ra-icon-btn ra-insp-details-btn ${sheetOpen ? 'is-active' : ''}" data-action="toggle-details">
+          ${sheetOpen ? ICON_CLOSE : renderGlyphSvg('ui_lexicon', 'ra-svg-xs')}
+        </button>
+      </div>`;
+  }
+
+  function renderInspector(unlockedCount) {
+    const asideCls = sheetOpen && selectedGlyph ? 'ra-inspector is-expanded' : 'ra-inspector';
+    return `<aside class="${asideCls}" data-role="inspector">${renderInspectorInner(unlockedCount)}</aside>`;
   }
 
   function renderSaveModal() {
@@ -4491,71 +4579,45 @@ function mountRosettaArchive(root) {
       }
     }
 
-    positionOverlays(false);
+    positionOverlays();
   }
 
-  function positionOverlays(scrollIntoViewFlag) {
+  function positionOverlays() {
+    if (!modal) return;
+    const backdrop = root.querySelector('.ra-backdrop');
+    if (!backdrop) return;
     const docW = document.documentElement.clientWidth || window.innerWidth;
     const docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
     const headerEl = root.querySelector('.ra-header');
     const headerH = headerEl ? headerEl.offsetHeight : 60;
-
-    if (docW <= 900 && sheetOpen && selectedGlyph) {
-      const insp = root.querySelector('.ra-inspector.is-open');
-      if (insp) {
-        const popW = insp.offsetWidth || Math.min(352, docW - 20);
-        const popH = insp.offsetHeight || 340;
-        const anchor = inspectorAnchor || {
-          top: window.scrollY + headerH + 12,
-          bottom: window.scrollY + headerH + 12,
-          centerX: docW / 2,
-        };
-        const left = Math.max(10, Math.min(anchor.centerX - popW / 2, docW - popW - 10));
-        let top = anchor.bottom + 10;
-        if (top + popH > docH - 16 && anchor.top - popH - 10 >= headerH + 8) {
-          top = anchor.top - popH - 10;
-        }
-        top = Math.max(headerH + 8, Math.min(top, Math.max(headerH + 8, docH - popH - 12)));
-        insp.style.setProperty('--insp-left', `${Math.round(left)}px`);
-        insp.style.setProperty('--insp-top', `${Math.round(top)}px`);
-        if (scrollIntoViewFlag) {
-          try {
-            insp.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-          } catch {}
-        }
-      }
-    }
-
-    if (modal) {
-      const backdrop = root.querySelector('.ra-backdrop');
-      if (backdrop) {
-        const isTallAutoFrame = window.innerHeight > 1100 && docH <= window.innerHeight + 80;
-        if (isTallAutoFrame || docW <= 900) {
-          backdrop.classList.add('is-anchored');
-          const top = Math.max(headerH + 16, Math.min(modalTopPx, Math.max(headerH + 16, docH - 360)));
-          backdrop.style.setProperty('--modal-top', `${Math.round(top)}px`);
-        } else {
-          backdrop.classList.remove('is-anchored');
-        }
-      }
+    const isTallAutoFrame = window.innerHeight > 1100 && docH <= window.innerHeight + 80;
+    if (isTallAutoFrame || docW <= 900) {
+      backdrop.classList.add('is-anchored');
+      const top = Math.max(headerH + 16, Math.min(modalTopPx, Math.max(headerH + 16, docH - 360)));
+      backdrop.style.setProperty('--modal-top', `${Math.round(top)}px`);
+    } else {
+      backdrop.classList.remove('is-anchored');
     }
   }
 
-  function selectGlyph(id, shouldFocusNote = true, anchorEl = null) {
-    if (!GLYPH_MAP[id]) return;
-    if (anchorEl && !anchorEl.closest('.ra-inspector')) {
-      const r = anchorEl.getBoundingClientRect();
-      inspectorAnchor = {
-        top: r.top + window.scrollY,
-        bottom: r.bottom + window.scrollY,
-        centerX: r.left + r.width / 2 + window.scrollX,
-      };
+  function updateInspectorInPlace() {
+    const unlockedCount = getUnlockedCount(state.solved);
+    root.querySelectorAll('.is-selected').forEach((el) => el.classList.remove('is-selected'));
+    if (selectedGlyph) {
+      root.querySelectorAll(`[data-glyph-id="${selectedGlyph}"]`).forEach((el) => el.classList.add('is-selected'));
     }
+    const insp = root.querySelector('[data-role="inspector"]');
+    if (insp) {
+      insp.classList.toggle('is-expanded', Boolean(sheetOpen && selectedGlyph));
+      insp.innerHTML = renderInspectorInner(unlockedCount);
+    }
+  }
+
+  function selectGlyph(id, shouldFocusNote = true) {
+    if (!GLYPH_MAP[id]) return;
     selectedGlyph = id;
-    sheetOpen = true;
     playSound('click', state.sound);
-    render();
-    positionOverlays(true);
+    updateInspectorInPlace();
     if (shouldFocusNote && !isCoarsePointer()) {
       const noteEl = root.querySelector('[data-role="note-input"]');
       if (noteEl) {
@@ -4868,11 +4930,10 @@ function mountRosettaArchive(root) {
         case 'verify-puzzle':
           verifyActivePuzzle(actionEl.dataset.puzzleId);
           return;
-        case 'close-inspector':
-        case 'dismiss-inspector':
-          sheetOpen = false;
+        case 'toggle-details':
+          sheetOpen = !sheetOpen;
           playSound('click', state.sound);
-          render();
+          updateInspectorInPlace();
           return;
         case 'set-tag': {
           if (!selectedGlyph) return;
@@ -4881,7 +4942,8 @@ function mountRosettaArchive(root) {
           else delete state.tags[selectedGlyph];
           persist();
           playSound('note', state.sound);
-          render();
+          syncGlyphMetaInDom(selectedGlyph);
+          updateInspectorInPlace();
           return;
         }
         case 'jump-occ': {
@@ -4968,14 +5030,19 @@ function mountRosettaArchive(root) {
     }
 
     if (glyphEl && glyphEl.dataset.glyphId) {
-      selectGlyph(glyphEl.dataset.glyphId, true, glyphEl);
+      selectGlyph(glyphEl.dataset.glyphId, true);
     }
   });
 
-  // Keyboard shortcuts when editing puzzle slots
+  // Keyboard shortcuts when editing puzzle slots or notes
   window.addEventListener('keydown', (e) => {
     const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
     const inInput = tag === 'input' || tag === 'textarea';
+
+    if (inInput && e.target.dataset && e.target.dataset.role === 'note-input' && e.key === 'Enter' && !e.isComposing) {
+      e.target.blur();
+      return;
+    }
 
     if (e.key === 'Escape') {
       if (modal) {
@@ -4987,7 +5054,7 @@ function mountRosettaArchive(root) {
         render();
       } else if (sheetOpen) {
         sheetOpen = false;
-        render();
+        updateInspectorInPlace();
       }
       return;
     }
