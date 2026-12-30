@@ -1,0 +1,5027 @@
+<!doctype html>
+<html lang="und" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>◈</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23d4a359' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Cellipse cx='24' cy='24' rx='16' ry='6.5'/%3E%3Cpath d='M24 8V40'/%3E%3C/svg%3E" />
+  <meta name="color-scheme" content="dark light" />
+  <style>
+/* ROSETTA ARCHIVE — Archival Observatory Theme (Dark & Light) */
+
+:root {
+  color-scheme: dark;
+  --bg: #121417;
+  --bg-subtle: #16191e;
+  --surface: #1a1d22;
+  --surface-elev: #21252c;
+  --slot: #0e1013;
+  --hairline: rgba(232, 228, 218, 0.12);
+  --hairline-strong: rgba(232, 228, 218, 0.24);
+  --ink: #e8e4da;
+  --ink-muted: #9b968a;
+  --ink-faint: #6e6a61;
+  --accent: #d4a359;
+  --accent-soft: rgba(212, 163, 89, 0.16);
+  --accent-ink: #121417;
+  --ok: #59a98e;
+  --ok-soft: rgba(89, 169, 142, 0.16);
+  --err: #c96a54;
+  --err-soft: rgba(201, 106, 84, 0.16);
+  --highlight-bg: rgba(212, 163, 89, 0.20);
+  --highlight-ring: rgba(212, 163, 89, 0.55);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.25);
+
+  /* 5 semantic user color tags (no text labels) */
+  --tag-1: #d4a359; /* amber */
+  --tag-2: #59a98e; /* teal */
+  --tag-3: #c96a54; /* coral */
+  --tag-4: #8fa66a; /* olive */
+  --tag-5: #6f95b8; /* slate-blue */
+
+  --tag-1-soft: rgba(212, 163, 89, 0.16);
+  --tag-2-soft: rgba(89, 169, 142, 0.16);
+  --tag-3-soft: rgba(201, 106, 84, 0.16);
+  --tag-4-soft: rgba(143, 166, 106, 0.16);
+  --tag-5-soft: rgba(111, 149, 184, 0.16);
+
+  --note-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --header-h: 58px;
+  --inspector-w: 332px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f0e6;
+  --bg-subtle: #efeae0;
+  --surface: #ebe5d8;
+  --surface-elev: #f7f4ec;
+  --slot: #e2dac9;
+  --hairline: rgba(29, 31, 35, 0.14);
+  --hairline-strong: rgba(29, 31, 35, 0.28);
+  --ink: #1d1f23;
+  --ink-muted: #646057;
+  --ink-faint: #8f8a7f;
+  --accent: #9c6b27;
+  --accent-soft: rgba(156, 107, 39, 0.14);
+  --accent-ink: #f7f4ec;
+  --ok: #2b7a63;
+  --ok-soft: rgba(43, 122, 99, 0.14);
+  --err: #b04a36;
+  --err-soft: rgba(176, 74, 54, 0.14);
+  --highlight-bg: rgba(156, 107, 39, 0.18);
+  --highlight-ring: rgba(156, 107, 39, 0.50);
+  --shadow: 0 18px 44px rgba(45, 39, 28, 0.16);
+  --shadow-soft: 0 6px 20px rgba(45, 39, 28, 0.08);
+
+  --tag-1: #9c6b27;
+  --tag-2: #2b7a63;
+  --tag-3: #b04a36;
+  --tag-4: #567336;
+  --tag-5: #3f668c;
+
+  --tag-1-soft: rgba(156, 107, 39, 0.14);
+  --tag-2-soft: rgba(43, 122, 99, 0.14);
+  --tag-3-soft: rgba(176, 74, 54, 0.14);
+  --tag-4-soft: rgba(86, 115, 54, 0.14);
+  --tag-5-soft: rgba(63, 102, 140, 0.14);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--note-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(212, 163, 89, 0.055), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(89, 169, 142, 0.03), transparent 55%);
+  background-attachment: fixed;
+}
+
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(156, 107, 39, 0.07), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(43, 122, 99, 0.04), transparent 55%);
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ra-app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Shared Glyph SVG ────────────────────────────────────────────────────── */
+.ra-svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.ra-svg-xs { width: 16px; height: 16px; }
+.ra-svg-sm { width: 21px; height: 21px; }
+.ra-svg-md { width: 28px; height: 28px; }
+.ra-svg-lg { width: 38px; height: 38px; }
+.ra-svg-xl { width: 68px; height: 68px; }
+
+/* ── Header Bar ──────────────────────────────────────────────────────────── */
+.ra-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: var(--header-h);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ra-header-left,
+.ra-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ra-header-chapters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+.ra-header-chapters::-webkit-scrollbar { display: none; }
+
+.ra-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.ra-ch-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 44px;
+  height: 40px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-muted);
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 120ms ease;
+  flex-shrink: 0;
+}
+
+.ra-ch-btn:hover:not(:disabled) {
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.ra-ch-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.ra-ch-btn.is-complete:not(.is-active) {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.ra-ch-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.ra-ch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ra-ch-pips {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ra-pip {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+}
+
+.ra-pip.is-done {
+  background: var(--ok);
+}
+
+.ra-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-muted);
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+  flex-shrink: 0;
+}
+
+.ra-icon-btn:hover {
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+.ra-icon-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.ra-icon-btn.is-ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ra-icon-btn.is-err {
+  border-color: var(--err);
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+.ra-icon-btn.is-muted {
+  opacity: 0.5;
+}
+
+/* ── Main Layout ─────────────────────────────────────────────────────────── */
+.ra-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--inspector-w);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.ra-workspace.no-inspector {
+  grid-template-columns: minmax(0, 1fr) var(--inspector-w);
+}
+
+.ra-main {
+  min-width: 0;
+  padding: 24px 28px 64px;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Interactive Glyph Tokens & Digit Ligature Grouping ──────────────────── */
+.ra-seq {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 8px;
+  vertical-align: middle;
+}
+
+.ra-seq-tight {
+  gap: 4px 5px;
+}
+
+.ra-num-group {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--hairline-strong);
+  border-radius: 1px;
+}
+
+.ra-sep {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  align-self: center;
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.ra-num-group .ra-tok {
+  min-width: 30px;
+  padding: 4px 2px 3px;
+  border-color: transparent;
+  background: transparent;
+  border-radius: 4px;
+}
+
+.ra-num-group .ra-tok:hover,
+.ra-num-group .ra-tok.is-linked {
+  background: var(--highlight-bg);
+  box-shadow: inset 0 0 0 1px var(--highlight-ring);
+}
+
+.ra-tok {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 38px;
+  padding: 5px 5px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  transition: background 110ms ease, box-shadow 110ms ease, border-color 110ms ease, color 110ms ease, transform 90ms ease;
+  vertical-align: top;
+}
+
+.ra-tok:hover {
+  background: var(--highlight-bg);
+  box-shadow: inset 0 0 0 1px var(--highlight-ring);
+}
+
+.ra-tok.is-linked {
+  background: var(--highlight-bg);
+  box-shadow: inset 0 0 0 1.5px var(--highlight-ring);
+}
+
+.ra-tok.is-selected {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.ra-tok.tag-1 { background: var(--tag-1-soft); border-color: rgba(212, 163, 89, 0.25); }
+.ra-tok.tag-2 { background: var(--tag-2-soft); border-color: rgba(89, 169, 142, 0.25); }
+.ra-tok.tag-3 { background: var(--tag-3-soft); border-color: rgba(201, 106, 84, 0.25); }
+.ra-tok.tag-4 { background: var(--tag-4-soft); border-color: rgba(143, 166, 106, 0.25); }
+.ra-tok.tag-5 { background: var(--tag-5-soft); border-color: rgba(111, 149, 184, 0.25); }
+
+.ra-tok-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tag-dot-1 { background: var(--tag-1); }
+.tag-dot-2 { background: var(--tag-2); }
+.tag-dot-3 { background: var(--tag-3); }
+.tag-dot-4 { background: var(--tag-4); }
+.tag-dot-5 { background: var(--tag-5); }
+
+.ra-tok-ruby {
+  font-size: 11px;
+  line-height: 1.15;
+  margin-top: 2px;
+  max-width: 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--accent);
+  font-weight: 500;
+  min-height: 0;
+}
+
+.ra-tok.tag-1 .ra-tok-ruby { color: var(--tag-1); }
+.ra-tok.tag-2 .ra-tok-ruby { color: var(--tag-2); }
+.ra-tok.tag-3 .ra-tok-ruby { color: var(--tag-3); }
+.ra-tok.tag-4 .ra-tok-ruby { color: var(--tag-4); }
+.ra-tok.tag-5 .ra-tok-ruby { color: var(--tag-5); }
+
+.ra-tok-compact {
+  min-width: 28px;
+  padding: 3px 3px 2px;
+}
+
+.ra-tok-compact .ra-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ra-tok-compact .ra-tok-ruby {
+  font-size: 10px;
+  max-width: 52px;
+}
+
+.ra-num-group .ra-tok-compact {
+  min-width: 23px;
+  padding: 3px 1px 2px;
+}
+
+/* ── Chapter Header Strip ────────────────────────────────────────────────── */
+.ra-chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ra-chapter-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ra-chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--accent);
+}
+
+.ra-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink-muted);
+}
+
+.ra-doc-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.ra-doc-tabs::-webkit-scrollbar { display: none; }
+
+.ra-doc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-muted);
+  transition: border-color 140ms ease, background 140ms ease;
+  flex-shrink: 0;
+}
+
+.ra-doc-tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.ra-doc-tab.is-done {
+  border-color: var(--ok);
+}
+
+/* ── Document Card ───────────────────────────────────────────────────────── */
+.ra-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ra-doc {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.ra-doc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ra-doc-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-muted);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--slot);
+  border: 1px solid var(--hairline);
+}
+
+.ra-doc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ra-doc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+}
+
+.ra-doc-dot.is-solved {
+  background: var(--ok);
+}
+
+/* ── Document Lines ──────────────────────────────────────────────────────── */
+.ra-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ra-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.ra-line.is-flash {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  animation: raFlash 1.2s ease;
+}
+
+@keyframes raFlash {
+  0% { box-shadow: 0 0 0 0 var(--highlight-ring); }
+  25% { box-shadow: 0 0 0 4px var(--highlight-ring); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.ra-line-marker {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+/* ── Diagrams (Alien-Only Interactive Visuals) ───────────────────────────── */
+.ra-diagram {
+  background: var(--slot);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  overflow-x: auto;
+}
+
+.ra-diag-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ra-dots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.ra-dot-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  min-height: 92px;
+}
+
+.ra-dot-cluster-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.ra-ten-box {
+  display: grid;
+  grid-template-columns: repeat(5, 7px);
+  gap: 4px;
+  padding: 4px 5px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+}
+
+.ra-rem-box {
+  display: grid;
+  grid-template-columns: repeat(3, 7px);
+  gap: 4px;
+  padding: 2px;
+}
+
+.ra-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ra-dot-empty {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--ink-faint);
+}
+
+.ra-dot-pair {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ra-dot-prompt-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.ra-dot-prompt-box .ra-dot {
+  width: 10px;
+  height: 10px;
+}
+
+.ra-dot-prompt-box .ra-ten-box {
+  grid-template-columns: repeat(5, 10px);
+  gap: 6px;
+  padding: 7px 9px;
+}
+
+.ra-dot-prompt-box .ra-rem-box {
+  grid-template-columns: repeat(3, 10px);
+  gap: 6px;
+}
+
+.ra-frac-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ra-frac-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(130px, 1.4fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.ra-frac-bar {
+  height: 16px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  overflow: hidden;
+}
+
+.ra-frac-seg {
+  flex: 1;
+  border-right: 1px solid var(--bg);
+}
+.ra-frac-seg:last-child { border-right: 0; }
+.ra-frac-seg.is-fill { background: var(--accent); }
+
+.ra-chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ra-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ra-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+}
+
+.ra-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ra-swatch-accent { background: var(--accent); }
+.ra-swatch-ok { background: var(--ok); }
+.ra-swatch-err { background: var(--err); }
+.ra-swatch-muted { background: var(--ink-muted); }
+
+.ra-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ra-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ra-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ra-mini-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  text-align: center;
+}
+
+.ra-table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.ra-table-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+}
+
+.ra-table-cell .ra-tok-ruby {
+  min-height: 13px;
+}
+
+.ra-ph-bar {
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--err) 0%, var(--err) 35%, var(--ok) 50%, var(--tag-5) 65%, var(--tag-5) 100%);
+  opacity: 0.72;
+  margin: 6px 0;
+  position: relative;
+}
+
+.ra-ph-ticks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ra-thermo-zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ra-zone-bar {
+  height: 8px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.ra-bar-group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 92px;
+  padding: 6px 8px 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  width: 100%;
+  position: relative;
+}
+
+.ra-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+  flex: 1;
+}
+
+.ra-bar-rect {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink-muted);
+  transition: height 200ms ease;
+}
+
+.ra-bar-rect.is-outlier { background: var(--err); }
+.ra-bar-rect.is-med { background: var(--ok); }
+
+/* ── Puzzle Block ────────────────────────────────────────────────────────── */
+.ra-puzzles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.ra-puzzle {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: var(--slot);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.ra-puzzle.is-solved {
+  border-color: var(--ok);
+  background: linear-gradient(180deg, var(--ok-soft), var(--slot) 65%);
+}
+
+.ra-puzzle.is-error {
+  border-color: var(--err);
+  animation: raShake 360ms ease;
+}
+
+@keyframes raShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+.ra-puzzle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ra-puzzle-prompt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.ra-slots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ra-slot {
+  width: 44px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--hairline-strong);
+  background: var(--surface);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: border-color 130ms ease, background 130ms ease, transform 100ms ease;
+}
+
+.ra-slot.is-filled {
+  border-style: solid;
+  border-color: var(--hairline-strong);
+}
+
+.ra-slot.is-active {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ra-slot.is-solved {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ra-slot .ra-tok-ruby {
+  font-size: 9px;
+  max-width: 40px;
+}
+
+.ra-puzzle-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ra-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: background 140ms ease, transform 120ms ease;
+}
+
+.ra-verify-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+}
+
+.ra-verify-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ra-puzzle.is-solved .ra-verify-btn {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+  opacity: 1;
+}
+
+/* ── Inline Glyph Picker Dock ────────────────────────────────────────────── */
+.ra-picker {
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ra-picker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ra-picker-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ra-input {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 110px;
+}
+
+.ra-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ra-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+
+.ra-pick-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 5px 4px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 110ms ease, background 110ms ease, transform 90ms ease;
+}
+
+.ra-pick-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.ra-pick-btn .ra-tok-ruby {
+  font-size: 10px;
+  max-width: 48px;
+}
+
+/* ── Inspector Sidebar (Desktop) / Bottom Sheet (Mobile) ─────────────────── */
+.ra-inspector {
+  position: sticky;
+  top: var(--header-h);
+  align-self: start;
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  background: var(--bg-subtle);
+  border-left: 1px solid var(--hairline);
+  padding: 20px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ra-inspector-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0.45;
+}
+
+.ra-insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ra-insp-glyph-box {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-md);
+  background: var(--slot);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.ra-insp-glyph-box.tag-1 { border-color: var(--tag-1); background: var(--tag-1-soft); }
+.ra-insp-glyph-box.tag-2 { border-color: var(--tag-2); background: var(--tag-2-soft); }
+.ra-insp-glyph-box.tag-3 { border-color: var(--tag-3); background: var(--tag-3-soft); }
+.ra-insp-glyph-box.tag-4 { border-color: var(--tag-4); background: var(--tag-4-soft); }
+.ra-insp-glyph-box.tag-5 { border-color: var(--tag-5); background: var(--tag-5-soft); }
+
+.ra-insp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.ra-note-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ra-note-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--slot);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ra-note-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ra-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ra-tag-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: transform 110ms ease, border-color 110ms ease;
+}
+
+.ra-tag-btn:hover { transform: scale(1.1); }
+.ra-tag-btn.is-active { border-color: var(--ink); transform: scale(1.12); }
+
+.ra-tag-clear {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+}
+
+.ra-def-box {
+  background: var(--slot);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 10px 10px;
+}
+
+.ra-occ-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.ra-occ-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.ra-occ-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ra-occ-ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--slot);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.ra-occ-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+/* ── Lexicon View ────────────────────────────────────────────────────────── */
+.ra-lex-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ra-lex-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ra-lex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.ra-lex-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  transition: border-color 130ms ease, background 130ms ease, transform 110ms ease;
+  text-align: center;
+}
+
+.ra-lex-card:hover {
+  border-color: var(--hairline-strong);
+  transform: translateY(-1px);
+}
+
+.ra-lex-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ra-lex-card.tag-1 { border-color: rgba(212, 163, 89, 0.45); }
+.ra-lex-card.tag-2 { border-color: rgba(89, 169, 142, 0.45); }
+.ra-lex-card.tag-3 { border-color: rgba(201, 106, 84, 0.45); }
+.ra-lex-card.tag-4 { border-color: rgba(143, 166, 106, 0.45); }
+.ra-lex-card.tag-5 { border-color: rgba(111, 149, 184, 0.45); }
+
+.ra-lex-note {
+  font-size: 13px;
+  color: var(--accent);
+  min-height: 18px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ra-lex-def {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+  width: 100%;
+  color: var(--ink-muted);
+}
+
+/* ── Modals (Save/Backup & Ending Star-Map) ──────────────────────────────── */
+.ra-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 10, 12, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ra-backdrop.is-anchored {
+  position: absolute;
+  align-items: flex-start;
+  padding-top: var(--modal-top, 72px);
+}
+
+.ra-modal {
+  width: min(460px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ra-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ra-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ra-modal-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--slot);
+  color: var(--ink);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.ra-modal-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ra-modal-action.is-armed {
+  border-color: var(--err);
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+.ra-ending-modal {
+  width: min(560px, 100%);
+  text-align: center;
+  align-items: center;
+}
+
+.ra-starmap {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: var(--slot);
+  border: 1px solid var(--hairline);
+}
+
+.ra-star-pulse {
+  animation: raStarPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes raStarPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.ra-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface-elev);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  animation: raToastIn 220ms ease;
+}
+
+@keyframes raToastIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.ra-insp-close { display: none; }
+.ra-sheet-scrim { display: none; }
+
+/* ── Responsive (< 900px Mobile / Tablet) ────────────────────────────────── */
+@media (max-width: 900px) {
+  .ra-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ra-main {
+    padding: 16px 14px 80px;
+  }
+
+  .ra-doc {
+    padding: 16px 14px 18px;
+  }
+
+  .ra-inspector {
+    display: none;
+    position: absolute;
+    left: var(--insp-left, 10px);
+    top: var(--insp-top, 110px);
+    right: auto;
+    bottom: auto;
+    width: min(352px, calc(100% - 20px));
+    height: auto;
+    max-height: 460px;
+    overflow-y: auto;
+    z-index: 55;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: 16px 16px 18px;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .ra-inspector.is-open {
+    display: flex;
+    animation: raPopIn 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes raPopIn {
+    from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .ra-insp-glyph-box {
+    width: 68px;
+    height: 68px;
+  }
+
+  .ra-insp-glyph-box .ra-svg-xl {
+    width: 50px;
+    height: 50px;
+  }
+
+  .ra-occ-list {
+    max-height: 150px;
+  }
+
+  .ra-insp-close {
+    display: inline-flex;
+  }
+
+  .ra-sheet-scrim.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.32);
+  }
+
+  .ra-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .ra-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .ra-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ra-thermo-zones { grid-template-columns: minmax(0, 1fr); }
+  .ra-frac-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .ra-chapter-id { flex-wrap: wrap; }
+}
+
+.ra-lex-card .ra-tok-dot {
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 120px;
+  }
+  .ra-doc,
+  [data-anchor] {
+    scroll-margin-top: 120px;
+  }
+  .ra-header {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .ra-header-left {
+    display: contents;
+  }
+  .ra-brand {
+    order: 1;
+  }
+  .ra-header-right {
+    order: 2;
+    margin-left: auto;
+    gap: 5px;
+  }
+  .ra-header-chapters {
+    order: 3;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline);
+    justify-content: flex-start;
+  }
+  .ra-icon-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 6px;
+  }
+  .ra-chapter-id {
+    gap: 8px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .ra-ch-btn {
+    min-width: 40px;
+    padding: 3px 6px;
+  }
+  .ra-lex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ra-dots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="app" class="ra-app"></div>
+  <script>
+(function () {
+"use strict";
+// ── src/data/glyphs.js ──
+/**
+ * @typedef {Object} GlyphDef
+ * @property {string} id
+ * @property {'digit'|'logic'|'time'|'finance'|'chem'|'physics'|'health'|'stats'|'ui'} group
+ * @property {string} svg Inner SVG markup for viewBox="0 0 48 48"
+ * @property {string[]} def Alien-to-alien lexicon definition (glyph IDs only)
+ */
+
+/** @type {GlyphDef[]} */
+const GLYPHS = [
+  // ── Digits (11) ──────────────────────────────────────────────────────────
+  {
+    id: 'd0',
+    group: 'digit',
+    svg: '<path d="M12 8V40"/><circle cx="27" cy="24" r="9"/>',
+    def: ['d1', 'sub', 'd1'],
+  },
+  {
+    id: 'd1',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 24H33"/>',
+    def: ['d0', 'add', 'd1'],
+  },
+  {
+    id: 'd2',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 18H33M12 30H33"/>',
+    def: ['d1', 'add', 'd1'],
+  },
+  {
+    id: 'd3',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 14H33M12 24H33M12 34H33"/>',
+    def: ['d2', 'add', 'd1'],
+  },
+  {
+    id: 'd4',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 15H33V33H12"/>',
+    def: ['d2', 'add', 'd2'],
+  },
+  {
+    id: 'd5',
+    group: 'digit',
+    svg: '<path d="M12 8V40"/><path d="M12 9H35L27 19H12Z" fill="currentColor"/>',
+    def: ['d4', 'add', 'd1'],
+  },
+  {
+    id: 'd6',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 28H33"/><path d="M12 9H35L27 19H12Z" fill="currentColor"/>',
+    def: ['d5', 'add', 'd1'],
+  },
+  {
+    id: 'd7',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 26H33M12 35H33"/><path d="M12 9H35L27 19H12Z" fill="currentColor"/>',
+    def: ['d5', 'add', 'd2'],
+  },
+  {
+    id: 'd8',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 24H33M12 31H33M12 38H33"/><path d="M12 9H35L27 19H12Z" fill="currentColor"/>',
+    def: ['d5', 'add', 'd3'],
+  },
+  {
+    id: 'd9',
+    group: 'digit',
+    svg: '<path d="M12 8V40M12 24H33V38H12"/><path d="M12 9H35L27 19H12Z" fill="currentColor"/>',
+    def: ['d5', 'add', 'd4'],
+  },
+  {
+    id: 'dot',
+    group: 'digit',
+    svg: '<path d="M24 31L29 36L24 41L19 36Z" fill="currentColor"/>',
+    def: ['d1', 'div', 'd1', 'd0'],
+  },
+
+  // ── Operators & Logic (17) ───────────────────────────────────────────────
+  {
+    id: 'eq',
+    group: 'logic',
+    svg: '<path d="M11 19H37M11 29H37"/>',
+    def: ['same', 'value'],
+  },
+  {
+    id: 'neq',
+    group: 'logic',
+    svg: '<path d="M11 19H37M11 29H37M15 38L33 10"/>',
+    def: ['not', 'eq'],
+  },
+  {
+    id: 'add',
+    group: 'logic',
+    svg: '<path d="M24 11V37M11 24H37"/>',
+    def: ['d1', 'add', 'd1', 'eq', 'd2'],
+  },
+  {
+    id: 'sub',
+    group: 'logic',
+    svg: '<path d="M11 24H37"/>',
+    def: ['d2', 'sub', 'd1', 'eq', 'd1'],
+  },
+  {
+    id: 'mul',
+    group: 'logic',
+    svg: '<path d="M14 14L34 34M34 14L14 34"/>',
+    def: ['d2', 'mul', 'd3', 'eq', 'd6'],
+  },
+  {
+    id: 'div',
+    group: 'logic',
+    svg: '<path d="M11 24H37"/><circle cx="24" cy="14" r="2.8" fill="currentColor"/><circle cx="24" cy="34" r="2.8" fill="currentColor"/>',
+    def: ['d6', 'div', 'd2', 'eq', 'd3'],
+  },
+  {
+    id: 'gt',
+    group: 'logic',
+    svg: '<path d="M14 12L34 24L14 36"/>',
+    def: ['d5', 'gt', 'd2', 'arrow', 'true'],
+  },
+  {
+    id: 'lt',
+    group: 'logic',
+    svg: '<path d="M34 12L14 24L34 36"/>',
+    def: ['d2', 'lt', 'd5', 'arrow', 'true'],
+  },
+  {
+    id: 'approx',
+    group: 'logic',
+    svg: '<path d="M10 19Q17 13 24 19T38 19M10 29Q17 23 24 29T38 29"/>',
+    def: ['d1', 'd0', 'd0', 'approx', 'd9', 'd9'],
+  },
+  {
+    id: 'pct',
+    group: 'logic',
+    svg: '<path d="M13 36L35 12"/><circle cx="15" cy="15" r="4.5"/><circle cx="33" cy="33" r="4.5"/>',
+    def: ['d1', 'div', 'd1', 'd0', 'd0'],
+  },
+  {
+    id: 'arrow',
+    group: 'logic',
+    svg: '<path d="M9 24H37M28 15L38 24L28 33"/>',
+    def: ['before', 'arrow', 'after'],
+  },
+  {
+    id: 'true',
+    group: 'logic',
+    svg: '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5" fill="currentColor"/>',
+    def: ['d1', 'eq', 'd1', 'arrow', 'true'],
+  },
+  {
+    id: 'false',
+    group: 'logic',
+    svg: '<circle cx="24" cy="24" r="14"/><path d="M14 34L34 14"/>',
+    def: ['not', 'true'],
+  },
+  {
+    id: 'not',
+    group: 'logic',
+    svg: '<rect x="11" y="11" width="26" height="26" rx="3"/><path d="M11 37L37 11"/>',
+    def: ['not', 'true', 'eq', 'false'],
+  },
+  {
+    id: 'and',
+    group: 'logic',
+    svg: '<circle cx="18" cy="24" r="9"/><circle cx="30" cy="24" r="9"/><path d="M24 17V31"/>',
+    def: ['true', 'and', 'true', 'arrow', 'true'],
+  },
+  {
+    id: 'if',
+    group: 'logic',
+    svg: '<path d="M24 9L38 24L24 39L10 24Z"/><circle cx="24" cy="24" r="3" fill="currentColor"/>',
+    def: ['if', 'true', 'arrow', 'know'],
+  },
+  {
+    id: 'qmark',
+    group: 'logic',
+    svg: '<path d="M16 17A8 8 0 1 1 28 24L24 27V31"/><circle cx="24" cy="38" r="2.2" fill="currentColor"/>',
+    def: ['not', 'know'],
+  },
+
+  // ── Magnitude & Time (15) ────────────────────────────────────────────────
+  {
+    id: 'same',
+    group: 'time',
+    svg: '<rect x="10" y="16" width="11" height="16"/><rect x="27" y="16" width="11" height="16"/>',
+    def: ['not', 'neq'],
+  },
+  {
+    id: 'up',
+    group: 'time',
+    svg: '<path d="M24 39V11M14 21L24 11L34 21"/>',
+    def: ['d1', 'arrow', 'd2'],
+  },
+  {
+    id: 'down',
+    group: 'time',
+    svg: '<path d="M24 9V37M14 27L24 37L34 27"/>',
+    def: ['not', 'up'],
+  },
+  {
+    id: 'max',
+    group: 'time',
+    svg: '<path d="M10 10H38M24 39V16M15 25L24 16L33 25"/>',
+    def: ['up', 'eq', 'max'],
+  },
+  {
+    id: 'half',
+    group: 'time',
+    svg: '<circle cx="24" cy="24" r="13"/><path d="M24 11A13 13 0 0 0 24 37Z" fill="currentColor"/>',
+    def: ['d1', 'div', 'd2'],
+  },
+  {
+    id: 'double',
+    group: 'time',
+    svg: '<path d="M16 14L24 24L16 34L8 24ZM32 14L40 24L32 34L24 24Z"/>',
+    def: ['mul', 'd2'],
+  },
+  {
+    id: 'total',
+    group: 'time',
+    svg: '<rect x="10" y="10" width="28" height="28" rx="3"/><circle cx="18" cy="18" r="2.6" fill="currentColor"/><circle cx="30" cy="18" r="2.6" fill="currentColor"/><circle cx="18" cy="30" r="2.6" fill="currentColor"/><circle cx="30" cy="30" r="2.6" fill="currentColor"/>',
+    def: ['d1', 'add', 'd2', 'eq', 'total', 'd3'],
+  },
+  {
+    id: 'time',
+    group: 'time',
+    svg: '<circle cx="24" cy="24" r="14"/><path d="M24 24V14M24 24L31 28"/>',
+    def: ['sec', 'min', 'hour', 'day', 'year'],
+  },
+  {
+    id: 'sec',
+    group: 'time',
+    svg: '<circle cx="24" cy="21" r="11"/><path d="M24 21V14"/><circle cx="24" cy="39" r="2.6" fill="currentColor"/>',
+    def: ['d6', 'd0', 'sec', 'eq', 'd1', 'min'],
+  },
+  {
+    id: 'min',
+    group: 'time',
+    svg: '<circle cx="24" cy="21" r="11"/><path d="M24 21V14"/><circle cx="19" cy="39" r="2.4" fill="currentColor"/><circle cx="29" cy="39" r="2.4" fill="currentColor"/>',
+    def: ['d6', 'd0', 'min', 'eq', 'd1', 'hour'],
+  },
+  {
+    id: 'hour',
+    group: 'time',
+    svg: '<circle cx="24" cy="21" r="11"/><path d="M24 21V14M24 21L30 24"/><circle cx="16" cy="39" r="2.2" fill="currentColor"/><circle cx="24" cy="39" r="2.2" fill="currentColor"/><circle cx="32" cy="39" r="2.2" fill="currentColor"/>',
+    def: ['d2', 'd4', 'hour', 'eq', 'd1', 'day'],
+  },
+  {
+    id: 'day',
+    group: 'time',
+    svg: '<path d="M9 31H39M13 31A11 11 0 0 1 35 31M24 10V15M13 15L16 18M35 15L32 18"/>',
+    def: ['d2', 'd4', 'hour'],
+  },
+  {
+    id: 'year',
+    group: 'time',
+    svg: '<circle cx="24" cy="24" r="15" stroke-dasharray="4 3"/><circle cx="24" cy="24" r="7"/><circle cx="39" cy="24" r="2.8" fill="currentColor"/>',
+    def: ['d3', 'd6', 'd5', 'day'],
+  },
+  {
+    id: 'before',
+    group: 'time',
+    svg: '<path d="M12 10V38M38 24H18M25 16L17 24L25 32"/>',
+    def: ['d1', 'before', 'd2'],
+  },
+  {
+    id: 'after',
+    group: 'time',
+    svg: '<path d="M36 10V38M10 24H30M23 16L31 24L23 32"/>',
+    def: ['d2', 'after', 'd1'],
+  },
+
+  // ── Finance — Ch.2 (10) ──────────────────────────────────────────────────
+  {
+    id: 'value',
+    group: 'finance',
+    svg: '<path d="M24 8L37 24L24 40L11 24Z"/><path d="M24 15L30 24L24 33L18 24Z"/>',
+    def: ['pay', 'eq', 'get', 'value'],
+  },
+  {
+    id: 'pay',
+    group: 'finance',
+    svg: '<path d="M24 10L34 22L24 34L14 22Z"/><path d="M24 34V42M18 37L24 42L30 37"/>',
+    def: ['value', 'down'],
+  },
+  {
+    id: 'get',
+    group: 'finance',
+    svg: '<path d="M24 14L34 26L24 38L14 26Z"/><path d="M24 14V6M18 11L24 6L30 11"/>',
+    def: ['value', 'up'],
+  },
+  {
+    id: 'interest',
+    group: 'finance',
+    svg: '<path d="M10 35L19 25L27 29L37 13"/><circle cx="37" cy="13" r="3" fill="currentColor"/><path d="M10 13L18 13M14 9V17"/>',
+    def: ['value', 'up', 'div', 'year'],
+  },
+  {
+    id: 'simple',
+    group: 'finance',
+    svg: '<path d="M10 36L38 14M10 36H38"/>',
+    def: ['interest', 'same', 'year'],
+  },
+  {
+    id: 'compound',
+    group: 'finance',
+    svg: '<path d="M10 36Q28 35 37 10M10 36H38"/>',
+    def: ['interest', 'mul', 'value', 'after', 'year'],
+  },
+  {
+    id: 'discount',
+    group: 'finance',
+    svg: '<path d="M10 16H28L38 24L28 32H10ZM16 24H26"/><circle cx="31" cy="24" r="2" fill="currentColor"/>',
+    def: ['pay', 'down', 'pct'],
+  },
+  {
+    id: 'points',
+    group: 'finance',
+    svg: '<path d="M10 16H28L38 24L28 32H10Z"/><path d="M21 19V29M16 24H26"/>',
+    def: ['get', 'value', 'after', 'pay'],
+  },
+  {
+    id: 'good',
+    group: 'finance',
+    svg: '<path d="M24 10L38 35H10Z"/><circle cx="24" cy="27" r="2.8" fill="currentColor"/>',
+    def: ['true', 'good'],
+  },
+  {
+    id: 'bad',
+    group: 'finance',
+    svg: '<path d="M24 38L38 13H10ZM14 34L34 14"/>',
+    def: ['not', 'good'],
+  },
+
+  // ── Chemistry & Food Safety — Ch.3 (18) ──────────────────────────────────
+  {
+    id: 'water',
+    group: 'chem',
+    svg: '<path d="M9 19Q16 12 24 19T39 19M9 30Q16 23 24 30T39 30"/>',
+    def: ['temp', 'eq', 'd0', 'arrow', 'solid'],
+  },
+  {
+    id: 'temp',
+    group: 'chem',
+    svg: '<path d="M20 9A4 4 0 0 1 28 9V28A7 7 0 1 1 20 28Z"/><path d="M24 22V33"/><circle cx="24" cy="34" r="3" fill="currentColor"/>',
+    def: ['cold', 'arrow', 'hot'],
+  },
+  {
+    id: 'hot',
+    group: 'chem',
+    svg: '<path d="M15 36Q19 28 15 21T15 10M24 36Q28 28 24 21T24 10M33 36Q37 28 33 21T33 10"/>',
+    def: ['temp', 'up'],
+  },
+  {
+    id: 'cold',
+    group: 'chem',
+    svg: '<path d="M24 8V40M10 16L38 32M38 16L10 32M20 12L24 15L28 12M20 36L24 33L28 36"/>',
+    def: ['temp', 'down'],
+  },
+  {
+    id: 'solid',
+    group: 'chem',
+    svg: '<rect x="11" y="11" width="26" height="26"/><circle cx="19" cy="19" r="2.2" fill="currentColor"/><circle cx="29" cy="19" r="2.2" fill="currentColor"/><circle cx="19" cy="29" r="2.2" fill="currentColor"/><circle cx="29" cy="29" r="2.2" fill="currentColor"/>',
+    def: ['water', 'lt', 'd0', 'temp'],
+  },
+  {
+    id: 'liquid',
+    group: 'chem',
+    svg: '<path d="M11 11V37H37V11M11 24Q17 19 24 24T37 24"/><circle cx="19" cy="31" r="2.2" fill="currentColor"/><circle cx="29" cy="30" r="2.2" fill="currentColor"/>',
+    def: ['water', 'gt', 'd0', 'temp', 'lt', 'd1', 'd0', 'd0', 'temp'],
+  },
+  {
+    id: 'gas',
+    group: 'chem',
+    svg: '<path d="M11 11H37V37H11Z" stroke-dasharray="4 4"/><circle cx="18" cy="19" r="2.2" fill="currentColor"/><circle cx="31" cy="17" r="2.2" fill="currentColor"/><circle cx="25" cy="30" r="2.2" fill="currentColor"/>',
+    def: ['water', 'gt', 'd1', 'd0', 'd0', 'temp'],
+  },
+  {
+    id: 'ph',
+    group: 'chem',
+    svg: '<path d="M9 30H39M24 30V18M17 18L24 11L31 18"/>',
+    def: ['d0', 'acid', 'd7', 'neutral', 'd1', 'd4', 'alkali'],
+  },
+  {
+    id: 'acid',
+    group: 'chem',
+    svg: '<path d="M10 34H38M24 34L13 14M13 14H23"/><circle cx="18" cy="23" r="2.5" fill="currentColor"/>',
+    def: ['ph', 'lt', 'd7'],
+  },
+  {
+    id: 'alkali',
+    group: 'chem',
+    svg: '<path d="M10 34H38M24 34L35 14M25 14H35"/><circle cx="30" cy="23" r="2.5" fill="currentColor"/>',
+    def: ['ph', 'gt', 'd7'],
+  },
+  {
+    id: 'neutral',
+    group: 'chem',
+    svg: '<path d="M10 34H38M24 34V12"/><circle cx="24" cy="12" r="3.5" fill="currentColor"/>',
+    def: ['ph', 'eq', 'd7'],
+  },
+  {
+    id: 'mix',
+    group: 'chem',
+    svg: '<path d="M11 14L24 27L37 14M24 27V39"/><circle cx="19" cy="12" r="2.5"/><circle cx="29" cy="12" r="2.5"/>',
+    def: ['acid', 'add', 'alkali', 'arrow', 'neutral'],
+  },
+  {
+    id: 'limescale',
+    group: 'chem',
+    svg: '<path d="M10 14H26V22M10 36Q17 28 24 34T38 30"/><circle cx="20" cy="27" r="2" fill="currentColor"/><circle cx="28" cy="25" r="1.8" fill="currentColor"/><circle cx="34" cy="34" r="2.2" fill="currentColor"/>',
+    def: ['limescale', 'add', 'acid', 'arrow', 'clean'],
+  },
+  {
+    id: 'grease',
+    group: 'chem',
+    svg: '<path d="M14 25C10 15 24 8 31 15C40 16 40 31 30 34C23 40 10 34 14 25Z"/><circle cx="22" cy="23" r="2.4" fill="currentColor"/>',
+    def: ['grease', 'add', 'alkali', 'arrow', 'clean'],
+  },
+  {
+    id: 'clean',
+    group: 'chem',
+    svg: '<path d="M24 8L27 21L40 24L27 27L24 40L21 27L8 24L21 21Z"/>',
+    def: ['not', 'grease', 'and', 'not', 'limescale'],
+  },
+  {
+    id: 'food',
+    group: 'chem',
+    svg: '<path d="M9 28H39A15 11 0 0 1 9 28ZM24 10V18M17 12V19M31 12V19"/>',
+    def: ['body', 'energy'],
+  },
+  {
+    id: 'microbe',
+    group: 'chem',
+    svg: '<circle cx="24" cy="24" r="9"/><path d="M24 9V15M24 33V39M9 24H15M33 24H39M13 13L18 18M35 13L30 18M13 35L18 30M35 35L30 30"/>',
+    def: ['food', 'temp', 'd1', 'd0', 'arrow', 'd6', 'd0', 'multiply'],
+  },
+  {
+    id: 'multiply',
+    group: 'chem',
+    svg: '<circle cx="15" cy="24" r="6"/><circle cx="33" cy="15" r="5"/><circle cx="33" cy="33" r="5"/><path d="M21 21L28 17M21 27L28 31"/>',
+    def: ['d1', 'arrow', 'd2', 'arrow', 'd4', 'arrow', 'd8'],
+  },
+
+  // ── Physics & Waves — Ch.4 (12) ──────────────────────────────────────────
+  {
+    id: 'energy',
+    group: 'physics',
+    svg: '<path d="M27 8L12 26H24L21 40L36 22H24Z"/>',
+    def: ['power', 'mul', 'hour'],
+  },
+  {
+    id: 'power',
+    group: 'physics',
+    svg: '<circle cx="24" cy="24" r="14"/><path d="M26 13L18 24H25L22 35L30 24H23Z"/>',
+    def: ['volt', 'mul', 'amp'],
+  },
+  {
+    id: 'volt',
+    group: 'physics',
+    svg: '<path d="M12 13L24 37L36 13M18 13H30"/>',
+    def: ['power', 'div', 'amp'],
+  },
+  {
+    id: 'amp',
+    group: 'physics',
+    svg: '<path d="M12 36L24 11L36 36M16 27H32"/>',
+    def: ['power', 'div', 'volt'],
+  },
+  {
+    id: 'breaker',
+    group: 'physics',
+    svg: '<rect x="12" y="10" width="24" height="28" rx="2"/><path d="M18 30L30 16M18 18H30" stroke-dasharray="3 3"/><circle cx="18" cy="30" r="2.2" fill="currentColor"/><circle cx="30" cy="18" r="2.2" fill="currentColor"/>',
+    def: ['power', 'gt', 'max', 'arrow', 'breaker'],
+  },
+  {
+    id: 'heat_move',
+    group: 'physics',
+    svg: '<rect x="9" y="15" width="9" height="18"/><rect x="30" y="15" width="9" height="18"/><path d="M18 24H29M24 19L29 24L24 29"/>',
+    def: ['energy', 'd1', 'd0', 'd0', 'arrow', 'hot', 'd3', 'd0', 'd0'],
+  },
+  {
+    id: 'heat_make',
+    group: 'physics',
+    svg: '<rect x="12" y="11" width="24" height="26" rx="3"/><path d="M18 31Q21 24 18 18M24 31Q27 24 24 18M30 31Q33 24 30 18"/>',
+    def: ['energy', 'd3', 'd0', 'd0', 'arrow', 'hot', 'd3', 'd0', 'd0'],
+  },
+  {
+    id: 'light',
+    group: 'physics',
+    svg: '<circle cx="24" cy="24" r="6"/><path d="M24 7V13M24 35V41M7 24H13M35 24H41M12 12L16 16M36 12L32 16M12 36L16 32M36 36L32 32"/>',
+    def: ['speed', 'gt', 'sound'],
+  },
+  {
+    id: 'sound',
+    group: 'physics',
+    svg: '<path d="M10 24Q15 10 20 24T30 24T39 24"/>',
+    def: ['d3', 'd4', 'd0', 'div', 'sec'],
+  },
+  {
+    id: 'dist',
+    group: 'physics',
+    svg: '<path d="M9 17V31M39 17V31M9 24H39M16 19L9 24L16 29M32 19L39 24L32 29"/>',
+    def: ['speed', 'mul', 'time'],
+  },
+  {
+    id: 'speed',
+    group: 'physics',
+    svg: '<path d="M8 16H26M12 24H38M8 32H22M31 18L39 24L31 30"/>',
+    def: ['dist', 'div', 'time'],
+  },
+  {
+    id: 'thunder',
+    group: 'physics',
+    svg: '<path d="M14 22A8 8 0 0 1 28 17A7 7 0 0 1 35 26H14A5 5 0 0 1 14 22ZM25 26L19 34H25L21 41"/>',
+    def: ['light', 'before', 'sound'],
+  },
+
+  // ── Health & Sleep — Ch.5 (12) ───────────────────────────────────────────
+  {
+    id: 'body',
+    group: 'health',
+    svg: '<circle cx="24" cy="12" r="5"/><path d="M24 17V31M13 22H35M24 31L16 40M24 31L32 40"/>',
+    def: ['food', 'and', 'sleep', 'arrow', 'body', 'good'],
+  },
+  {
+    id: 'mass',
+    group: 'health',
+    svg: '<path d="M10 35H38M14 35L18 20H30L34 35M21 20A3 3 0 0 1 27 20"/>',
+    def: ['carb', 'd1', 'mass', 'eq', 'd4', 'kcal'],
+  },
+  {
+    id: 'kcal',
+    group: 'health',
+    svg: '<path d="M24 9C31 18 35 22 35 29A11 11 0 1 1 13 29C13 22 18 19 20 15C21 18 23 19 24 9Z"/>',
+    def: ['body', 'energy'],
+  },
+  {
+    id: 'carb',
+    group: 'health',
+    svg: '<path d="M24 9L37 16.5V31.5L24 39L11 31.5V16.5Z"/>',
+    def: ['d1', 'mass', 'eq', 'd4', 'kcal'],
+  },
+  {
+    id: 'protein',
+    group: 'health',
+    svg: '<circle cx="13" cy="24" r="5"/><circle cx="24" cy="16" r="5"/><circle cx="35" cy="24" r="5"/><path d="M17 21L20 19M28 19L31 21M18 26H30"/>',
+    def: ['d1', 'mass', 'eq', 'd4', 'kcal'],
+  },
+  {
+    id: 'fat',
+    group: 'health',
+    svg: '<path d="M12 10V38M12 14H36M12 24H36M12 34H36"/><circle cx="12" cy="14" r="2.5" fill="currentColor"/><circle cx="12" cy="24" r="2.5" fill="currentColor"/><circle cx="12" cy="34" r="2.5" fill="currentColor"/>',
+    def: ['d1', 'mass', 'eq', 'd9', 'kcal'],
+  },
+  {
+    id: 'sleep',
+    group: 'health',
+    svg: '<path d="M29 10A14 14 0 1 0 38 30A10 10 0 1 1 29 10Z"/>',
+    def: ['dark', 'arrow', 'hormone', 'up', 'arrow', 'sleep'],
+  },
+  {
+    id: 'awake',
+    group: 'health',
+    svg: '<path d="M9 24Q24 10 39 24Q24 38 9 24Z"/><circle cx="24" cy="24" r="4.5" fill="currentColor"/>',
+    def: ['not', 'sleep'],
+  },
+  {
+    id: 'caffeine',
+    group: 'health',
+    svg: '<path d="M12 16H31V28A9 9 0 0 1 13 28ZM31 19H35A4 4 0 0 1 35 26H31M18 11V14M25 11V14"/>',
+    def: ['d5', 'hour', 'arrow', 'half', 'remain'],
+  },
+  {
+    id: 'dark',
+    group: 'health',
+    svg: '<circle cx="24" cy="24" r="14" fill="currentColor"/><circle cx="30" cy="19" r="5" fill="var(--bg)"/>',
+    def: ['not', 'light'],
+  },
+  {
+    id: 'hormone',
+    group: 'health',
+    svg: '<path d="M14 18L24 12L34 18V30L24 36L14 30Z"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M24 12V6M34 30L40 34"/>',
+    def: ['dark', 'arrow', 'hormone', 'up'],
+  },
+  {
+    id: 'remain',
+    group: 'health',
+    svg: '<path d="M11 11H37V37H11Z" stroke-dasharray="4 3"/><path d="M11 26H37V37H11Z" fill="currentColor"/>',
+    def: ['after', 'time', 'value'],
+  },
+
+  // ── Statistics & Ending — Ch.6 (16) ──────────────────────────────────────
+  {
+    id: 'group',
+    group: 'stats',
+    svg: '<circle cx="15" cy="16" r="3.5"/><circle cx="33" cy="16" r="3.5"/><circle cx="24" cy="24" r="3.5"/><circle cx="15" cy="33" r="3.5"/><circle cx="33" cy="33" r="3.5"/>',
+    def: ['total', 'group'],
+  },
+  {
+    id: 'mean',
+    group: 'stats',
+    svg: '<path d="M10 24H38M15 35V14M24 35V28M33 35V19"/>',
+    def: ['total', 'div', 'group'],
+  },
+  {
+    id: 'median',
+    group: 'stats',
+    svg: '<path d="M10 35H38M14 35V26M24 35V11M34 35V17"/><circle cx="24" cy="11" r="2.8" fill="currentColor"/>',
+    def: ['half', 'group', 'value'],
+  },
+  {
+    id: 'outlier',
+    group: 'stats',
+    svg: '<path d="M9 36H39"/><circle cx="12" cy="30" r="2.2" fill="currentColor"/><circle cx="17" cy="29" r="2.2" fill="currentColor"/><circle cx="22" cy="31" r="2.2" fill="currentColor"/><circle cx="37" cy="12" r="3.5"/>',
+    def: ['outlier', 'arrow', 'mean', 'up'],
+  },
+  {
+    id: 'cause',
+    group: 'stats',
+    svg: '<circle cx="13" cy="24" r="4.5" fill="currentColor"/><path d="M18 24H33M27 17L35 24L27 31"/><circle cx="37" cy="24" r="3"/>',
+    def: ['before', 'cause', 'after'],
+  },
+  {
+    id: 'correlate',
+    group: 'stats',
+    svg: '<circle cx="13" cy="24" r="4"/><circle cx="35" cy="24" r="4"/><path d="M18 24H30" stroke-dasharray="3 3"/><path d="M22 18L17 24L22 30M26 18L31 24L26 30"/>',
+    def: ['correlate', 'neq', 'cause'],
+  },
+  {
+    id: 'test',
+    group: 'stats',
+    svg: '<circle cx="21" cy="21" r="10"/><path d="M28 28L39 39M16 21H26M21 16V26"/>',
+    def: ['test', 'arrow', 'positive', 'and', 'not', 'positive'],
+  },
+  {
+    id: 'positive',
+    group: 'stats',
+    svg: '<rect x="10" y="10" width="28" height="28" rx="4"/><path d="M24 16V32M16 24H32"/>',
+    def: ['test', 'arrow', 'positive'],
+  },
+  {
+    id: 'sick',
+    group: 'stats',
+    svg: '<circle cx="24" cy="24" r="13"/><path d="M18 18L30 30M30 18L18 30"/>',
+    def: ['body', 'bad'],
+  },
+  {
+    id: 'healthy',
+    group: 'stats',
+    svg: '<circle cx="24" cy="24" r="13"/><path d="M16 24L22 30L33 18"/>',
+    def: ['not', 'sick'],
+  },
+  {
+    id: 'know',
+    group: 'stats',
+    svg: '<circle cx="24" cy="24" r="12"/><path d="M24 12V6M24 42V36M6 24H12M36 24H42"/><circle cx="24" cy="24" r="4" fill="currentColor"/>',
+    def: ['not', 'qmark'],
+  },
+  {
+    id: 'observe',
+    group: 'stats',
+    svg: '<path d="M8 24Q24 9 40 24Q24 39 8 24Z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="2.2" fill="currentColor"/>',
+    def: ['observe', 'arrow', 'know'],
+  },
+  {
+    id: 'world',
+    group: 'stats',
+    svg: '<circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="15" ry="6"/><path d="M24 9V39"/>',
+    def: ['total', 'observe'],
+  },
+  {
+    id: 'message',
+    group: 'stats',
+    svg: '<path d="M10 15H38V33H10ZM10 15L24 25L38 15M18 10Q24 5 30 10"/>',
+    def: ['we', 'arrow', 'you', 'know'],
+  },
+  {
+    id: 'you',
+    group: 'stats',
+    svg: '<circle cx="24" cy="17" r="6"/><path d="M12 37A12 10 0 0 1 36 37M24 23V30"/>',
+    def: ['observe', 'message'],
+  },
+  {
+    id: 'we',
+    group: 'stats',
+    svg: '<circle cx="17" cy="17" r="5"/><circle cx="31" cy="17" r="5"/><path d="M8 36A10 9 0 0 1 26 36M22 36A10 9 0 0 1 40 36"/>',
+    def: ['we', 'message', 'world'],
+  },
+
+  // ── UI System Glyphs (7) ─────────────────────────────────────────────────
+  {
+    id: 'ui_chapter',
+    group: 'ui',
+    svg: '<rect x="10" y="10" width="12" height="12"/><rect x="26" y="10" width="12" height="12"/><rect x="10" y="26" width="12" height="12"/><rect x="26" y="26" width="12" height="12"/>',
+    def: ['group', 'message'],
+  },
+  {
+    id: 'ui_archive',
+    group: 'ui',
+    svg: '<path d="M11 11H37V37H11ZM16 19H32M16 25H32M16 31H26"/>',
+    def: ['message', 'world'],
+  },
+  {
+    id: 'ui_lexicon',
+    group: 'ui',
+    svg: '<path d="M10 12H24V38H10ZM24 12H38V38H24M14 20H20M14 26H20M28 20H34M28 26H34"/>',
+    def: ['total', 'know'],
+  },
+  {
+    id: 'ui_verify',
+    group: 'ui',
+    svg: '<path d="M24 8L38 24L24 40L10 24ZM17 24L22 29L31 18"/>',
+    def: ['true', 'qmark'],
+  },
+  {
+    id: 'ui_clear',
+    group: 'ui',
+    svg: '<path d="M14 14L34 34M34 14L14 34"/>',
+    def: ['arrow', 'd0'],
+  },
+  {
+    id: 'ui_theme',
+    group: 'ui',
+    svg: '<circle cx="24" cy="24" r="13"/><path d="M24 11A13 13 0 0 1 24 37Z" fill="currentColor"/>',
+    def: ['light', 'and', 'dark'],
+  },
+  {
+    id: 'ui_save',
+    group: 'ui',
+    svg: '<path d="M12 10H32L38 16V38H12ZM18 10V20H30V10M18 38V28H30V38"/>',
+    def: ['remain', 'know'],
+  },
+];
+
+/** @type {Record<string, GlyphDef>} */
+const GLYPH_MAP = Object.fromEntries(GLYPHS.map((g) => [g.id, g]));
+
+/** Set of glyph IDs that represent digits/decimal point for auto-tightening */
+const DIGIT_IDS = new Set([
+  'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9', 'dot',
+]);
+
+/**
+ * Returns inline SVG string for a glyph ID.
+ * @param {string} id
+ * @param {string} [extraClass]
+ */
+function renderGlyphSvg(id, extraClass = '') {
+  const g = GLYPH_MAP[id];
+  if (!g) return '';
+  return `<svg class="ra-svg ${extraClass}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g.svg}</svg>`;
+}
+
+// ── src/data/chapters/ch1_numbers.js ──
+/** Chapter 1: Number system, arithmetic, logic, fractions, and proportions */
+const ch1 = {
+  id: 'ch1',
+  index: 0,
+  iconGlyph: 'd1',
+  docs: [
+    {
+      id: 'doc_1_1',
+      titleGlyphs: ['d0', 'arrow', 'd9'],
+      diagram: { type: 'dots_rosetta' },
+      lines: [
+        ['d0', 'eq', 'd0'],
+        ['d1', 'd0', 'eq', 'd9', 'add', 'd1'],
+        ['d1', 'd2', 'eq', 'd1', 'd0', 'add', 'd2'],
+        ['d2', 'd0', 'eq', 'd1', 'd0', 'add', 'd1', 'd0'],
+      ],
+      puzzles: [
+        {
+          id: 'p_1_1a',
+          diagram: { type: 'dots_prompt', count: 15 },
+          prompt: [{ slot: 0 }, { slot: 1 }],
+          prefix: ['eq'],
+          answer: ['d1', 'd5'],
+        },
+        {
+          id: 'p_1_1b',
+          diagram: { type: 'dots_prompt', count: 27 },
+          prompt: [{ slot: 0 }, { slot: 1 }],
+          prefix: ['eq'],
+          answer: ['d2', 'd7'],
+        },
+      ],
+    },
+    {
+      id: 'doc_1_2',
+      titleGlyphs: ['add', 'sub', 'mul', 'div'],
+      lines: [
+        ['d2', 'add', 'd3', 'eq', 'd5'],
+        ['d9', 'sub', 'd4', 'eq', 'd5'],
+        ['d3', 'mul', 'd4', 'eq', 'd1', 'd2'],
+        ['d1', 'd8', 'div', 'd3', 'eq', 'd6'],
+        ['d7', 'gt', 'd3', 'arrow', 'true'],
+        ['d7', 'lt', 'd3', 'arrow', 'false'],
+        ['d4', 'neq', 'd5', 'arrow', 'true'],
+        ['d4', 'eq', 'd4', 'arrow', 'same'],
+        ['not', 'true', 'eq', 'false'],
+        ['not', 'false', 'eq', 'true'],
+        ['d1', 'add', 'qmark', 'eq', 'd4', 'arrow', 'qmark', 'eq', 'd3'],
+      ],
+      puzzles: [
+        {
+          id: 'p_1_2a',
+          prompt: ['d8', 'mul', 'd7', 'sub', 'd6', 'eq', { slot: 0 }, { slot: 1 }],
+          answer: ['d5', 'd0'],
+        },
+        {
+          id: 'p_1_2b',
+          prompt: ['d4', 'd2', 'div', 'd6', 'lt', 'd5', 'arrow', { slot: 0 }],
+          answer: ['false'],
+        },
+      ],
+    },
+    {
+      id: 'doc_1_3',
+      titleGlyphs: ['pct', 'half', 'double'],
+      diagram: { type: 'fraction_bars' },
+      lines: [
+        ['d1', 'div', 'd2', 'eq', 'd0', 'dot', 'd5', 'eq', 'd5', 'd0', 'pct', 'eq', 'half'],
+        ['d1', 'div', 'd4', 'eq', 'd0', 'dot', 'd2', 'd5', 'eq', 'd2', 'd5', 'pct'],
+        ['d1', 'div', 'd1', 'd0', 'eq', 'd0', 'dot', 'd1', 'eq', 'd1', 'd0', 'pct'],
+        ['d1', 'div', 'd3', 'approx', 'd0', 'dot', 'd3', 'd3', 'approx', 'd3', 'd3', 'pct'],
+        ['double', 'd2', 'd5', 'eq', 'd5', 'd0'],
+        ['d1', 'd0', 'arrow', 'd2', 'd0', 'eq', 'up'],
+        ['d2', 'd0', 'arrow', 'd1', 'd0', 'eq', 'down'],
+        ['total', 'd1', 'd0', 'add', 'd2', 'd0', 'add', 'd3', 'd0', 'eq', 'd6', 'd0'],
+      ],
+      puzzles: [
+        {
+          id: 'p_1_3a',
+          prompt: ['d2', 'd0', 'd0', 'mul', 'd1', 'd5', 'pct', 'eq', { slot: 0 }, { slot: 1 }],
+          answer: ['d3', 'd0'],
+        },
+        {
+          id: 'p_1_3b',
+          prompt: ['d3', 'div', 'd4', 'eq', { slot: 0 }, { slot: 1 }, 'pct'],
+          answer: ['d7', 'd5'],
+        },
+      ],
+    },
+  ],
+};
+
+// ── src/data/chapters/ch2_finance.js ──
+/** Chapter 2: Time, simple vs compound interest, Rule of 72, discount vs points */
+const ch2 = {
+  id: 'ch2',
+  index: 1,
+  iconGlyph: 'interest',
+  docs: [
+    {
+      id: 'doc_2_1',
+      titleGlyphs: ['time', 'simple', 'compound'],
+      diagram: { type: 'compound_chart' },
+      lines: [
+        ['d6', 'd0', 'sec', 'eq', 'd1', 'min'],
+        ['d6', 'd0', 'min', 'eq', 'd1', 'hour'],
+        ['d2', 'd4', 'hour', 'eq', 'd1', 'day'],
+        ['d3', 'd6', 'd5', 'day', 'eq', 'd1', 'year'],
+        ['d1', 'year', 'before', 'arrow', 'd1', 'year', 'after'],
+        ['value', 'd1', 'd0', 'd0', 'add', 'simple', 'interest', 'd1', 'd0', 'pct', 'div', 'year'],
+        ['d3', 'year', 'after', 'eq', 'd1', 'd3', 'd0'],
+        ['value', 'd1', 'd0', 'd0', 'add', 'compound', 'interest', 'd1', 'd0', 'pct', 'div', 'year'],
+        ['d3', 'year', 'after', 'eq', 'd1', 'd3', 'd3', 'dot', 'd1'],
+        ['compound', 'gt', 'simple', 'arrow', 'true'],
+      ],
+      puzzles: [
+        {
+          id: 'p_2_1',
+          prompt: [
+            'value', 'd1', 'd0', 'd0', { sep: true },
+            'compound', 'interest', 'add', 'd2', 'd0', 'pct', 'div', 'year', { sep: true },
+            'd2', 'year', 'after', 'eq', { slot: 0 }, { slot: 1 }, { slot: 2 },
+          ],
+          answer: ['d1', 'd4', 'd4'],
+        },
+      ],
+    },
+    {
+      id: 'doc_2_2',
+      titleGlyphs: ['d7', 'd2', 'double', 'value'],
+      diagram: { type: 'rule72_table' },
+      lines: [
+        ['compound', 'interest', 'add', 'd6', 'pct', 'div', 'year', 'arrow', 'double', 'value', 'approx', 'd1', 'd2', 'year'],
+        ['compound', 'interest', 'add', 'd8', 'pct', 'div', 'year', 'arrow', 'double', 'value', 'approx', 'd9', 'year'],
+        ['compound', 'interest', 'add', 'd9', 'pct', 'div', 'year', 'arrow', 'double', 'value', 'approx', 'd8', 'year'],
+        ['compound', 'interest', 'add', 'd3', 'pct', 'div', 'year', 'arrow', 'double', 'value', 'approx', 'd2', 'd4', 'year'],
+        ['compound', 'interest', 'add', 'd1', 'd2', 'pct', 'div', 'year', 'arrow', 'double', 'value', 'approx', 'd6', 'year'],
+        ['year', 'approx', 'd7', 'd2', 'div', 'interest'],
+      ],
+      puzzles: [
+        {
+          id: 'p_2_2',
+          prompt: [
+            'compound', 'interest', 'add', 'd4', 'pct', 'div', 'year',
+            'arrow', 'double', 'value', 'approx', { slot: 0 }, { slot: 1 }, 'year',
+          ],
+          answer: ['d1', 'd8'],
+        },
+      ],
+    },
+    {
+      id: 'doc_2_3',
+      titleGlyphs: ['discount', 'neq', 'points'],
+      diagram: { type: 'discount_vs_points' },
+      lines: [
+        ['d2', 'd0', 'pct', 'discount', 'arrow', 'pay', 'd8', 'd0', 'get', 'd1', 'd0', 'd0', 'eq', 'd8', 'd0', 'pct'],
+        ['d2', 'd0', 'pct', 'points', 'arrow', 'pay', 'd1', 'd0', 'd0', 'get', 'd1', 'd2', 'd0', 'approx', 'd8', 'd3', 'dot', 'd3', 'pct'],
+        ['d2', 'd0', 'pct', 'discount', 'gt', 'd2', 'd0', 'pct', 'points', 'arrow', 'good'],
+        ['d5', 'd0', 'pct', 'discount', 'eq', 'd1', 'd0', 'd0', 'pct', 'points'],
+        ['pay', 'd5', 'd0', 'div', 'd1', 'd0', 'd0', 'eq', 'd5', 'd0', 'pct'],
+        ['pay', 'd1', 'd0', 'd0', 'div', 'd2', 'd0', 'd0', 'eq', 'd5', 'd0', 'pct'],
+        ['d1', 'd0', 'pct', 'discount', 'approx', 'd1', 'd1', 'dot', 'd1', 'pct', 'points'],
+        ['d2', 'd0', 'pct', 'points', 'eq', 'd2', 'd0', 'pct', 'discount', 'arrow', 'bad'],
+      ],
+      puzzles: [
+        {
+          id: 'p_2_3',
+          prompt: ['d2', 'd0', 'pct', 'discount', 'eq', { slot: 0 }, { slot: 1 }, 'pct', 'points'],
+          answer: ['d2', 'd5'],
+        },
+      ],
+    },
+  ],
+};
+
+// ── src/data/chapters/ch3_chemistry.js ──
+/** Chapter 3: Water states, pH/acid/alkali cleaning, neutralization, food-safety danger zone */
+const ch3 = {
+  id: 'ch3',
+  index: 2,
+  iconGlyph: 'water',
+  docs: [
+    {
+      id: 'doc_3_1',
+      titleGlyphs: ['water', 'temp'],
+      diagram: { type: 'water_states' },
+      lines: [
+        ['water', 'temp', 'lt', 'd0', 'arrow', 'solid'],
+        ['water', 'temp', 'gt', 'd0', 'and', 'temp', 'lt', 'd1', 'd0', 'd0', 'arrow', 'liquid'],
+        ['water', 'temp', 'gt', 'd1', 'd0', 'd0', 'arrow', 'gas'],
+        ['solid', 'add', 'hot', 'arrow', 'liquid', 'add', 'hot', 'arrow', 'gas'],
+        ['cold', 'eq', 'temp', 'down'],
+        ['hot', 'eq', 'temp', 'up'],
+      ],
+      puzzles: [
+        {
+          id: 'p_3_1',
+          prompt: ['gas', 'add', 'cold', 'arrow', { slot: 0 }, 'add', 'cold', 'arrow', 'solid'],
+          answer: ['liquid'],
+        },
+      ],
+    },
+    {
+      id: 'doc_3_2',
+      titleGlyphs: ['ph', 'acid', 'alkali'],
+      diagram: { type: 'ph_cleaning' },
+      lines: [
+        ['ph', 'lt', 'd7', 'arrow', 'acid'],
+        ['ph', 'eq', 'd7', 'arrow', 'neutral'],
+        ['ph', 'gt', 'd7', 'arrow', 'alkali'],
+        ['limescale', 'add', 'acid', 'arrow', 'clean'],
+        ['grease', 'add', 'alkali', 'arrow', 'clean'],
+        ['limescale', 'add', 'alkali', 'arrow', 'not', 'clean'],
+        ['grease', 'add', 'acid', 'arrow', 'not', 'clean'],
+        ['mix', 'acid', 'and', 'alkali', 'arrow', 'neutral', 'arrow', 'not', 'clean'],
+      ],
+      puzzles: [
+        {
+          id: 'p_3_2a',
+          prompt: ['grease', 'add', { slot: 0 }, 'arrow', 'clean'],
+          answer: ['alkali'],
+        },
+        {
+          id: 'p_3_2b',
+          prompt: ['mix', 'acid', 'and', 'alkali', 'arrow', { slot: 0 }],
+          answer: ['neutral'],
+        },
+      ],
+    },
+    {
+      id: 'doc_3_3',
+      titleGlyphs: ['food', 'microbe', 'multiply'],
+      diagram: { type: 'microbe_growth' },
+      lines: [
+        ['food', 'temp', 'lt', 'd4', 'arrow', 'microbe', 'down', 'arrow', 'good'],
+        ['food', 'temp', 'gt', 'd1', 'd0', 'and', 'temp', 'lt', 'd6', 'd0', 'arrow', 'microbe', 'multiply', 'arrow', 'bad'],
+        ['food', 'temp', 'gt', 'd7', 'd5', 'arrow', 'microbe', 'eq', 'd0', 'arrow', 'good'],
+        ['temp', 'eq', 'd3', 'd5', 'arrow', 'd0', 'min', 'd1', 'microbe'],
+        ['d2', 'd0', 'min', 'after', 'arrow', 'd2', 'microbe'],
+        ['d4', 'd0', 'min', 'after', 'arrow', 'd4', 'microbe'],
+        ['d1', 'hour', 'after', 'arrow', 'd8', 'microbe'],
+      ],
+      puzzles: [
+        {
+          id: 'p_3_3',
+          prompt: [
+            'food', 'temp', 'eq', 'd3', 'd5', { sep: true }, 'd2', 'hour', 'after',
+            'arrow', 'd1', 'microbe', 'arrow', { slot: 0 }, { slot: 1 }, 'microbe',
+          ],
+          answer: ['d6', 'd4'],
+        },
+      ],
+    },
+  ],
+};
+
+// ── src/data/chapters/ch4_physics.js ──
+/** Chapter 4: Electricity (V/A/W/Wh/breaker), heat pump vs heater, thunder distance */
+const ch4 = {
+  id: 'ch4',
+  index: 3,
+  iconGlyph: 'energy',
+  docs: [
+    {
+      id: 'doc_4_1',
+      titleGlyphs: ['volt', 'mul', 'amp', 'eq', 'power'],
+      diagram: { type: 'outlet_power' },
+      lines: [
+        ['d1', 'd0', 'd0', 'volt', 'mul', 'd1', 'd5', 'amp', 'eq', 'd1', 'd5', 'd0', 'd0', 'power', 'eq', 'max'],
+        ['d1', 'd2', 'd0', 'd0', 'power', 'add', 'd8', 'd0', 'd0', 'power', 'gt', 'max', 'arrow', 'breaker'],
+        ['energy', 'eq', 'power', 'mul', 'hour'],
+        ['d1', 'd2', 'd0', 'd0', 'power', 'mul', 'd1', 'd0', 'min', 'eq', 'd2', 'd0', 'd0', 'energy'],
+        ['d3', 'd0', 'power', 'mul', 'd1', 'd0', 'hour', 'eq', 'd3', 'd0', 'd0', 'energy'],
+        ['d2', 'd0', 'd0', 'energy', 'lt', 'd3', 'd0', 'd0', 'energy'],
+      ],
+      puzzles: [
+        {
+          id: 'p_4_1a',
+          prompt: ['d1', 'd0', 'd0', 'd0', 'power', 'add', 'd8', 'd0', 'd0', 'power', 'gt', 'max', 'arrow', { slot: 0 }],
+          answer: ['breaker'],
+        },
+        {
+          id: 'p_4_1b',
+          prompt: ['d6', 'd0', 'd0', 'power', 'mul', 'd3', 'd0', 'min', 'eq', { slot: 0 }, { slot: 1 }, { slot: 2 }, 'energy'],
+          answer: ['d3', 'd0', 'd0'],
+        },
+      ],
+    },
+    {
+      id: 'doc_4_2',
+      titleGlyphs: ['heat_move', 'neq', 'heat_make'],
+      diagram: { type: 'heat_pump' },
+      lines: [
+        ['heat_move', 'd1', 'd0', 'd0', 'energy', 'arrow', 'd3', 'd0', 'd0', 'hot'],
+        ['heat_make', 'd3', 'd0', 'd0', 'energy', 'arrow', 'd3', 'd0', 'd0', 'hot'],
+        ['heat_move', 'gt', 'heat_make', 'arrow', 'good'],
+      ],
+      puzzles: [
+        {
+          id: 'p_4_2',
+          prompt: ['heat_move', 'd9', 'd0', 'd0', 'hot', 'arrow', { slot: 0 }, { slot: 1 }, { slot: 2 }, 'energy'],
+          answer: ['d3', 'd0', 'd0'],
+        },
+      ],
+    },
+    {
+      id: 'doc_4_3',
+      titleGlyphs: ['thunder', 'light', 'sound'],
+      diagram: { type: 'thunder_dist' },
+      lines: [
+        ['speed', 'eq', 'dist', 'div', 'time'],
+        ['light', 'speed', 'approx', 'd3', 'd0', 'd0', 'd0', 'd0', 'd0', 'd0', 'd0', 'd0', 'dist', 'div', 'sec'],
+        ['sound', 'speed', 'eq', 'd3', 'd4', 'd0', 'dist', 'div', 'sec'],
+        ['thunder', 'light', 'd1', 'sec', 'after', 'sound', 'arrow', 'dist', 'eq', 'd3', 'd4', 'd0'],
+        ['thunder', 'light', 'd3', 'sec', 'after', 'sound', 'arrow', 'dist', 'eq', 'd1', 'd0', 'd2', 'd0'],
+      ],
+      puzzles: [
+        {
+          id: 'p_4_3',
+          prompt: ['thunder', 'light', 'd5', 'sec', 'after', 'sound', 'arrow', 'dist', 'eq', { slot: 0 }, { slot: 1 }, { slot: 2 }, { slot: 3 }],
+          answer: ['d1', 'd7', 'd0', 'd0'],
+        },
+      ],
+    },
+  ],
+};
+
+// ── src/data/chapters/ch5_health.js ──
+/** Chapter 5: Macronutrients (4/4/9 kcal), caffeine half-life, circadian light & sleep */
+const ch5 = {
+  id: 'ch5',
+  index: 4,
+  iconGlyph: 'body',
+  docs: [
+    {
+      id: 'doc_5_1',
+      titleGlyphs: ['carb', 'protein', 'fat', 'kcal'],
+      diagram: { type: 'nutrition_cards' },
+      lines: [
+        ['body', 'energy', 'eq', 'kcal'],
+        ['d1', 'mass', 'carb', 'eq', 'd4', 'kcal'],
+        ['d1', 'mass', 'protein', 'eq', 'd4', 'kcal'],
+        ['d1', 'mass', 'fat', 'eq', 'd9', 'kcal'],
+        ['d1', 'd0', 'mass', 'carb', 'add', 'd5', 'mass', 'protein', 'add', 'd1', 'd0', 'mass', 'fat'],
+        ['eq', 'd4', 'd0', 'add', 'd2', 'd0', 'add', 'd9', 'd0', 'eq', 'd1', 'd5', 'd0', 'kcal'],
+      ],
+      puzzles: [
+        {
+          id: 'p_5_1',
+          prompt: [
+            'carb', 'd2', 'd0', 'mass', { sep: true },
+            'protein', 'd1', 'd0', 'mass', { sep: true },
+            'fat', 'd1', 'd0', 'mass',
+            'arrow', 'total', 'eq', { slot: 0 }, { slot: 1 }, { slot: 2 }, 'kcal',
+          ],
+          answer: ['d2', 'd1', 'd0'],
+        },
+      ],
+    },
+    {
+      id: 'doc_5_2',
+      titleGlyphs: ['caffeine', 'half', 'remain'],
+      diagram: { type: 'caffeine_decay' },
+      lines: [
+        ['caffeine', 'd5', 'hour', 'after', 'arrow', 'half', 'remain'],
+        ['d0', 'hour', 'd1', 'd0', 'd0', 'pct'],
+        ['d5', 'hour', 'd5', 'd0', 'pct', 'remain'],
+        ['d1', 'd0', 'hour', 'd2', 'd5', 'pct', 'remain'],
+        ['d1', 'd5', 'hour', 'd1', 'd2', 'dot', 'd5', 'pct', 'remain'],
+        ['d1', 'd8', 'hour', 'd1', 'd0', 'd0', 'caffeine', 'arrow', 'd2', 'd3', 'hour', 'd5', 'd0', 'remain'],
+      ],
+      puzzles: [
+        {
+          id: 'p_5_2',
+          prompt: [
+            'd1', 'd4', 'hour', 'd2', 'd0', 'd0', 'caffeine',
+            'arrow', 'd2', 'd4', 'hour', { slot: 0 }, { slot: 1 }, 'remain',
+          ],
+          answer: ['d5', 'd0'],
+        },
+      ],
+    },
+    {
+      id: 'doc_5_3',
+      titleGlyphs: ['dark', 'hormone', 'sleep'],
+      diagram: { type: 'circadian_cycle' },
+      lines: [
+        ['not', 'light', 'eq', 'dark'],
+        ['not', 'sleep', 'eq', 'awake'],
+        ['light', 'up', 'arrow', 'hormone', 'down', 'arrow', 'awake'],
+        ['dark', 'arrow', 'hormone', 'up', 'arrow', 'sleep', 'good'],
+        ['before', 'sleep', 'light', 'up', 'arrow', 'sleep', 'bad'],
+      ],
+      puzzles: [
+        {
+          id: 'p_5_3',
+          prompt: [
+            'before', 'sleep', 'light', 'down',
+            'arrow', 'hormone', { slot: 0 },
+            'arrow', 'sleep', { slot: 1 },
+          ],
+          answer: ['up', 'good'],
+        },
+      ],
+    },
+  ],
+};
+
+// ── src/data/chapters/ch6_statistics.js ──
+/** Chapter 6: Mean vs median, correlation vs causation, false positive paradox, final message */
+const ch6 = {
+  id: 'ch6',
+  index: 5,
+  iconGlyph: 'message',
+  docs: [
+    {
+      id: 'doc_6_1',
+      titleGlyphs: ['mean', 'neq', 'median'],
+      diagram: { type: 'mean_median_bars' },
+      lines: [
+        ['group', 'd2', { sep: true }, 'd3', { sep: true }, 'd3', { sep: true }, 'd4', { sep: true }, 'd8', 'arrow', 'mean', 'eq', 'd4', { sep: true }, 'median', 'eq', 'd3'],
+        ['group', 'd2', { sep: true }, 'd3', { sep: true }, 'd3', { sep: true }, 'd4', { sep: true }, 'd8', 'd8', 'arrow', 'mean', 'eq', 'd2', 'd0', { sep: true }, 'median', 'eq', 'd3'],
+        ['d8', 'd8', 'eq', 'outlier', 'arrow', 'mean', 'up', { sep: true }, 'median', 'same'],
+      ],
+      puzzles: [
+        {
+          id: 'p_6_1a',
+          prompt: ['group', 'd1', { sep: true }, 'd2', { sep: true }, 'd5', { sep: true }, 'd6', { sep: true }, 'd8', 'd6', 'arrow', 'mean', 'eq', { slot: 0 }, { slot: 1 }],
+          answer: ['d2', 'd0'],
+        },
+        {
+          id: 'p_6_1b',
+          prompt: ['group', 'd1', { sep: true }, 'd2', { sep: true }, 'd5', { sep: true }, 'd6', { sep: true }, 'd8', 'd6', 'arrow', 'median', 'eq', { slot: 0 }],
+          answer: ['d5'],
+        },
+      ],
+    },
+    {
+      id: 'doc_6_2',
+      titleGlyphs: ['correlate', 'cause', 'test'],
+      diagram: { type: 'causal_and_bayes' },
+      lines: [
+        ['temp', 'up', 'cause', 'food', 'cold', 'up'],
+        ['temp', 'up', 'cause', 'water', 'bad', 'up'],
+        ['food', 'cold', 'correlate', 'water', 'bad', 'arrow', 'correlate', 'neq', 'cause'],
+        ['group', 'd1', 'd0', 'd0', 'd0', 'eq', 'd1', 'd0', 'sick', 'add', 'd9', 'd9', 'd0', 'healthy'],
+        ['sick', 'd1', 'd0', 'mul', 'd9', 'd0', 'pct', 'positive', 'eq', 'd9', 'positive'],
+        ['healthy', 'd9', 'd9', 'd0', 'mul', 'd1', 'd0', 'pct', 'positive', 'eq', 'd9', 'd9', 'positive'],
+        ['total', 'positive', 'eq', 'd9', 'add', 'd9', 'd9', 'eq', 'd1', 'd0', 'd8', 'positive'],
+        ['if', 'test', 'positive', 'arrow', 'sick', 'eq', 'd9', 'div', 'd1', 'd0', 'd8', 'approx', 'd8', 'dot', 'd3', 'pct'],
+      ],
+      puzzles: [
+        {
+          id: 'p_6_2a',
+          prompt: ['correlate', 'eq', 'cause', 'arrow', { slot: 0 }],
+          answer: ['false'],
+        },
+        {
+          id: 'p_6_2b',
+          prompt: [
+            'group', 'd1', 'd0', 'd0', 'd0', { sep: true },
+            'sick', 'd1', 'd0', 'd0', 'mul', 'd9', 'd0', 'pct', { sep: true },
+            'healthy', 'd9', 'd0', 'd0', 'mul', 'd1', 'd0', 'pct',
+            'arrow', 'total', 'positive', 'eq', { slot: 0 }, { slot: 1 }, { slot: 2 },
+          ],
+          answer: ['d1', 'd8', 'd0'],
+        },
+        {
+          id: 'p_6_2c',
+          prompt: [
+            'sick', 'd1', 'd0', 'd0', { sep: true },
+            'healthy', 'd9', 'd0', 'd0', { sep: true },
+            'if', 'positive', 'arrow', 'sick', 'eq', { slot: 0 }, { slot: 1 }, 'pct',
+          ],
+          answer: ['d5', 'd0'],
+        },
+      ],
+    },
+    {
+      id: 'doc_6_3',
+      titleGlyphs: ['we', 'message', 'you'],
+      diagram: { type: 'cosmic_message' },
+      lines: [
+        ['d1', 'add', 'd1', 'eq', 'd2', 'arrow', 'true'],
+        ['time', 'mul', 'compound', 'interest', 'arrow', 'value', 'up'],
+        ['acid', 'add', 'alkali', 'arrow', 'neutral', 'and', 'temp', 'd1', 'd0', 'arrow', 'd6', 'd0', 'bad'],
+        ['volt', 'mul', 'amp', 'eq', 'power', 'and', 'light', 'before', 'sound'],
+        ['carb', 'd4', 'protein', 'd4', 'fat', 'd9', 'and', 'dark', 'arrow', 'sleep', 'good'],
+        ['outlier', 'arrow', 'mean', 'up', 'and', 'correlate', 'neq', 'cause'],
+        ['we', 'observe', 'world'],
+        ['we', 'message', 'you'],
+        ['you', 'observe', 'message', 'arrow', 'you', 'know'],
+      ],
+      puzzles: [
+        {
+          id: 'p_6_3a',
+          prompt: ['thunder', 'light', 'd2', 'sec', 'after', 'sound', 'arrow', 'dist', 'eq', { slot: 0 }, { slot: 1 }, { slot: 2 }],
+          answer: ['d6', 'd8', 'd0'],
+        },
+        {
+          id: 'p_6_3b',
+          prompt: ['d1', 'd0', 'mass', 'fat', 'eq', { slot: 0 }, { slot: 1 }, 'kcal'],
+          answer: ['d9', 'd0'],
+        },
+        {
+          id: 'p_6_3c',
+          prompt: ['you', 'observe', 'world', 'arrow', 'you', { slot: 0 }],
+          answer: ['know'],
+        },
+      ],
+    },
+  ],
+};
+
+// ── src/data/chapters/index.js ──
+/** Add new chapters here in order */
+const CHAPTERS = [ch1, ch2, ch3, ch4, ch5, ch6];
+
+// ── src/engine/storage.js ──
+/**
+ * Safe persistence layer with in-memory fallback for restricted iframes.
+ * Never throws if localStorage is blocked or full.
+ */
+
+const STORAGE_KEY = 'rosetta_archive_state_v1';
+
+/** @type {Record<string, string>} */
+const memoryStore = {};
+
+function safeGetItem(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+  }
+}
+
+function safeSetItem(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    memoryStore[key] = value;
+  }
+}
+
+function detectInitialTheme() {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light';
+    }
+  } catch {
+    // ignore
+  }
+  return 'dark';
+}
+function createDefaultState() {
+  return {
+    version: 1,
+    notes: /** @type {Record<string, string>} */ ({}),
+    tags: /** @type {Record<string, number>} */ ({}),
+    solved: /** @type {Record<string, string[]>} */ ({}),
+    activeChapter: 0,
+    activeView: 'archive', // 'archive' | 'lexicon'
+    theme: detectInitialTheme(),
+    sound: true,
+    endingSeen: false,
+  };
+}
+function loadState() {
+  const base = createDefaultState();
+  const raw = safeGetItem(STORAGE_KEY);
+  if (!raw) return base;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return base;
+    return {
+      version: 1,
+      notes: parsed.notes && typeof parsed.notes === 'object' ? { ...parsed.notes } : {},
+      tags: parsed.tags && typeof parsed.tags === 'object' ? { ...parsed.tags } : {},
+      solved: parsed.solved && typeof parsed.solved === 'object' ? { ...parsed.solved } : {},
+      activeChapter: Number.isInteger(parsed.activeChapter) && parsed.activeChapter >= 0 ? parsed.activeChapter : 0,
+      activeView: parsed.activeView === 'lexicon' ? 'lexicon' : 'archive',
+      theme: parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : base.theme,
+      sound: typeof parsed.sound === 'boolean' ? parsed.sound : true,
+      endingSeen: Boolean(parsed.endingSeen),
+    };
+  } catch {
+    return base;
+  }
+}
+function saveState(state) {
+  try {
+    safeSetItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore serialization issues
+  }
+}
+function exportStateJson(state) {
+  return JSON.stringify(state, null, 2);
+}
+function parseImportedState(rawJson) {
+  const parsed = JSON.parse(rawJson);
+  if (!parsed || typeof parsed !== 'object') {
+    throw new Error('invalid');
+  }
+  const base = createDefaultState();
+  return {
+    version: 1,
+    notes: parsed.notes && typeof parsed.notes === 'object' ? sanitizeStringMap(parsed.notes) : {},
+    tags: parsed.tags && typeof parsed.tags === 'object' ? sanitizeNumberMap(parsed.tags) : {},
+    solved: parsed.solved && typeof parsed.solved === 'object' ? sanitizeStringArrayMap(parsed.solved) : {},
+    activeChapter: Number.isInteger(parsed.activeChapter) && parsed.activeChapter >= 0 ? parsed.activeChapter : 0,
+    activeView: parsed.activeView === 'lexicon' ? 'lexicon' : 'archive',
+    theme: parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : base.theme,
+    sound: typeof parsed.sound === 'boolean' ? parsed.sound : true,
+    endingSeen: Boolean(parsed.endingSeen),
+  };
+}
+
+function sanitizeStringMap(obj) {
+  /** @type {Record<string, string>} */
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (typeof v === 'string' && v.trim() !== '') out[k] = v;
+  }
+  return out;
+}
+
+function sanitizeNumberMap(obj) {
+  /** @type {Record<string, number>} */
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (Number.isInteger(v) && v >= 1 && v <= 5) out[k] = v;
+  }
+  return out;
+}
+
+function sanitizeStringArrayMap(obj) {
+  /** @type {Record<string, string[]>} */
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (Array.isArray(v) && v.every((x) => typeof x === 'string')) out[k] = v;
+  }
+  return out;
+}
+
+// ── src/engine/progress.js ──
+/**
+ * Returns array of all glyph IDs explicitly referenced inside a diagram descriptor.
+ * Keeps discovery/concordance/verification perfectly synchronized with diagrams.js.
+ * @param {{ type: string, count?: number } | undefined} diagram
+ * @returns {string[]}
+ */
+function getDiagramGlyphIds(diagram) {
+  if (!diagram) return [];
+  switch (diagram.type) {
+    case 'dots_rosetta':
+      return ['eq', 'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'];
+    case 'dots_prompt':
+      return ['eq'];
+    case 'fraction_bars':
+      return ['d1', 'd0', 'd2', 'd4', 'd5', 'pct', 'div', 'eq', 'half'];
+    case 'compound_chart':
+      return ['simple', 'compound', 'year', 'd0', 'd1', 'd2', 'd3', 'd4', 'dot', 'pct', 'add', 'value'];
+    case 'rule72_table':
+      return ['interest', 'year', 'd2', 'd3', 'd4', 'd6', 'd7', 'd8', 'd9', 'd1', 'pct', 'div', 'approx', 'double', 'value'];
+    case 'discount_vs_points':
+      return ['discount', 'points', 'pay', 'get', 'eq', 'approx', 'pct', 'dot', 'd0', 'd1', 'd2', 'd3', 'd5', 'd8', 'good', 'bad'];
+    case 'water_states':
+      return ['water', 'temp', 'solid', 'liquid', 'gas', 'hot', 'cold', 'd0', 'd1', 'lt', 'gt', 'arrow'];
+    case 'ph_cleaning':
+      return ['ph', 'acid', 'neutral', 'alkali', 'limescale', 'grease', 'clean', 'not', 'add', 'mix', 'and', 'arrow', 'd0', 'd7', 'd1', 'd4'];
+    case 'microbe_growth':
+      return ['food', 'temp', 'microbe', 'multiply', 'good', 'bad', 'min', 'hour', 'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'lt', 'gt', 'eq', 'arrow'];
+    case 'outlet_power':
+      return ['volt', 'amp', 'power', 'max', 'energy', 'hour', 'min', 'mul', 'eq', 'lt', 'd0', 'd1', 'd2', 'd3', 'd5', 'd8'];
+    case 'heat_pump':
+      return ['heat_move', 'heat_make', 'energy', 'hot', 'arrow', 'good', 'd0', 'd1', 'd3'];
+    case 'thunder_dist':
+      return ['thunder', 'light', 'sound', 'dist', 'sec', 'speed', 'd0', 'd1', 'd2', 'd3', 'd4', 'div', 'eq', 'approx', 'arrow'];
+    case 'nutrition_cards':
+      return ['carb', 'protein', 'fat', 'mass', 'kcal', 'eq', 'add', 'd0', 'd1', 'd2', 'd4', 'd5', 'd9'];
+    case 'caffeine_decay':
+      return ['caffeine', 'hour', 'remain', 'half', 'pct', 'dot', 'd0', 'd1', 'd2', 'd3', 'd5', 'd8', 'arrow'];
+    case 'circadian_cycle':
+      return ['light', 'dark', 'hormone', 'awake', 'sleep', 'up', 'down', 'good', 'bad', 'arrow'];
+    case 'mean_median_bars':
+      return ['group', 'mean', 'median', 'outlier', 'eq', 'd0', 'd2', 'd3', 'd4', 'd8'];
+    case 'causal_and_bayes':
+      return ['temp', 'food', 'cold', 'water', 'bad', 'up', 'cause', 'correlate', 'neq', 'group', 'sick', 'healthy', 'positive', 'if', 'pct', 'dot', 'mul', 'div', 'eq', 'approx', 'd0', 'd1', 'd3', 'd8', 'd9'];
+    case 'cosmic_message':
+      return ['we', 'you', 'message', 'observe', 'world', 'know', 'arrow'];
+    default:
+      return [];
+  }
+}
+
+/** Collects all glyph IDs visible in a chapter (titles, diagrams, lines, prompts). */
+function getChapterGlyphIds(chapter) {
+  /** @type {Set<string>} */
+  const set = new Set();
+  if (chapter.iconGlyph && GLYPH_MAP[chapter.iconGlyph]) set.add(chapter.iconGlyph);
+  for (const doc of chapter.docs) {
+    for (const id of doc.titleGlyphs || []) {
+      if (GLYPH_MAP[id]) set.add(id);
+    }
+    for (const id of getDiagramGlyphIds(doc.diagram)) {
+      if (GLYPH_MAP[id]) set.add(id);
+    }
+    for (const line of doc.lines || []) {
+      for (const tok of line) {
+        if (typeof tok === 'string' && GLYPH_MAP[tok]) set.add(tok);
+      }
+    }
+    for (const puzzle of doc.puzzles || []) {
+      for (const id of getDiagramGlyphIds(puzzle.diagram)) {
+        if (GLYPH_MAP[id]) set.add(id);
+      }
+      for (const id of puzzle.prefix || []) {
+        if (GLYPH_MAP[id]) set.add(id);
+      }
+      for (const tok of puzzle.prompt || []) {
+        if (typeof tok === 'string' && GLYPH_MAP[tok]) set.add(tok);
+      }
+    }
+  }
+  return set;
+}
+function getAllPuzzles(chapter) {
+  const list = [];
+  for (const doc of chapter.docs) {
+    for (const p of doc.puzzles || []) list.push({ doc, puzzle: p });
+  }
+  return list;
+}
+function getChapterProgress(chapter, solvedMap) {
+  const puzzles = getAllPuzzles(chapter);
+  let solved = 0;
+  for (const { puzzle } of puzzles) {
+    if (Array.isArray(solvedMap[puzzle.id])) solved += 1;
+  }
+  return { solved, total: puzzles.length, complete: puzzles.length > 0 && solved === puzzles.length };
+}
+
+/** A chapter is unlocked if index === 0 or the previous chapter is complete. */
+function getUnlockedCount(solvedMap) {
+  let unlocked = 1;
+  for (let i = 0; i < CHAPTERS.length - 1; i += 1) {
+    if (getChapterProgress(CHAPTERS[i], solvedMap).complete) {
+      unlocked = i + 2;
+    } else {
+      break;
+    }
+  }
+  return Math.min(unlocked, CHAPTERS.length);
+}
+function isGameComplete(solvedMap) {
+  return CHAPTERS.every((ch) => getChapterProgress(ch, solvedMap).complete);
+}
+
+/**
+ * Returns discovered non-UI glyphs ordered by first discovery chapter then catalog order.
+ */
+function getDiscoveredGlyphs(unlockedCount) {
+  /** @type {Set<string>} */
+  const discovered = new Set();
+  /** @type {Map<string, number>} */
+  const firstChapter = new Map();
+
+  for (let i = 0; i < unlockedCount && i < CHAPTERS.length; i += 1) {
+    const chSet = getChapterGlyphIds(CHAPTERS[i]);
+    for (const id of chSet) {
+      discovered.add(id);
+      if (!firstChapter.has(id)) firstChapter.set(id, i);
+    }
+  }
+  // Always keep UI glyphs available in map lookups (filtered from picker unless needed)
+  const ordered = GLYPHS.filter((g) => g.group !== 'ui' && discovered.has(g.id));
+  return { discovered, firstChapter, ordered };
+}
+
+/**
+ * Builds concordance: glyphId -> occurrences across unlocked chapters.
+ */
+function buildConcordance(unlockedCount) {
+  /** @type {Record<string, Array<{ chapterIdx: number, docId: string, lineIdx: number, preview: string[], kind: 'line'|'puzzle' }>>} */
+  const index = {};
+  const push = (id, entry) => {
+    if (!index[id]) index[id] = [];
+    // Avoid duplicating exact same line entry
+    const list = index[id];
+    const last = list[list.length - 1];
+    if (last && last.docId === entry.docId && last.lineIdx === entry.lineIdx && last.kind === entry.kind) return;
+    list.push(entry);
+  };
+
+  for (let c = 0; c < unlockedCount && c < CHAPTERS.length; c += 1) {
+    const ch = CHAPTERS[c];
+    for (const doc of ch.docs) {
+      (doc.lines || []).forEach((line, lineIdx) => {
+        const preview = line.filter((id) => typeof id === 'string' && GLYPH_MAP[id]);
+        for (const id of preview) {
+          push(id, { chapterIdx: c, docId: doc.id, lineIdx, preview, kind: 'line' });
+        }
+      });
+      (doc.puzzles || []).forEach((puzzle, pIdx) => {
+        const preview = [
+          ...(puzzle.prefix || []),
+          ...puzzle.prompt
+            .filter((t) => !(t && typeof t === 'object' && t.sep))
+            .map((t) => (typeof t === 'string' ? t : 'qmark')),
+        ];
+        for (const id of [...(puzzle.prefix || []), ...puzzle.prompt]) {
+          if (typeof id === 'string' && GLYPH_MAP[id]) {
+            push(id, { chapterIdx: c, docId: doc.id, lineIdx: pIdx, preview, kind: 'puzzle' });
+          }
+        }
+      });
+    }
+  }
+  return index;
+}
+
+/** Returns puzzle progress totals across all chapters. */
+function getGlobalStats(solvedMap) {
+  let solved = 0;
+  let total = 0;
+  for (const ch of CHAPTERS) {
+    const p = getChapterProgress(ch, solvedMap);
+    solved += p.solved;
+    total += p.total;
+  }
+  return { solved, total };
+}
+
+/** Converts a non-negative integer to alien digit glyph IDs (for purely alien counters!). */
+function intToAlienDigits(n) {
+  const s = String(Math.max(0, Math.floor(n)));
+  return s.split('').map((ch) => `d${ch}`);
+}
+
+// ── src/engine/audio.js ──
+/**
+ * Pure Web Audio API micro-sounds (no external audio assets).
+ */
+
+let ctx = null;
+
+function ensureCtx() {
+  if (typeof window === 'undefined') return null;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!ctx) {
+    try {
+      ctx = new AudioCtx();
+    } catch {
+      return null;
+    }
+  }
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+  return ctx;
+}
+
+function playTone(freq, duration, type = 'sine', gainPeak = 0.06, delay = 0, freqEnd = null) {
+  const c = ensureCtx();
+  if (!c) return;
+  const now = c.currentTime + delay;
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if (freqEnd !== null) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+  }
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(gainPeak, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(gain);
+  gain.connect(c.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+function playSound(kind, enabled) {
+  if (!enabled) return;
+  switch (kind) {
+    case 'click':
+      playTone(520, 0.055, 'triangle', 0.035, 0, 380);
+      break;
+    case 'note':
+      playTone(660, 0.07, 'sine', 0.03, 0, 720);
+      break;
+    case 'slot':
+      playTone(440, 0.065, 'triangle', 0.04, 0, 510);
+      break;
+    case 'verify_ok':
+      playTone(392, 0.19, 'sine', 0.055, 0);
+      playTone(494, 0.22, 'sine', 0.05, 0.055);
+      playTone(587.33, 0.28, 'sine', 0.055, 0.11);
+      break;
+    case 'verify_fail':
+      playTone(170, 0.14, 'triangle', 0.06, 0, 125);
+      playTone(145, 0.18, 'triangle', 0.05, 0.07, 108);
+      break;
+    case 'unlock':
+      playTone(329.63, 0.24, 'sine', 0.055, 0);
+      playTone(440, 0.24, 'sine', 0.055, 0.08);
+      playTone(554.37, 0.26, 'sine', 0.055, 0.16);
+      playTone(659.25, 0.42, 'sine', 0.06, 0.24);
+      break;
+    default:
+      break;
+  }
+}
+
+// ── src/ui/diagrams.js ──
+/**
+ * Renders dot blocks grouped in 10s so players deduce base-10 positional notation visually.
+ * @param {number} count
+ */
+function renderDotCluster(count) {
+  if (count === 0) {
+    return '<div class="ra-dot-cluster-wrap"><span class="ra-dot-empty"></span></div>';
+  }
+  const tens = Math.floor(count / 10);
+  const rem = count % 10;
+  let html = '<div class="ra-dot-cluster-wrap">';
+  for (let t = 0; t < tens; t += 1) {
+    html += `<div class="ra-ten-box">${'<span class="ra-dot"></span>'.repeat(10)}</div>`;
+  }
+  if (rem > 0) {
+    html += `<div class="ra-rem-box">${'<span class="ra-dot"></span>'.repeat(rem)}</div>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+/**
+ * Renders an interactive diagram for a document or puzzle.
+ * ZERO Arabic numerals, ZERO ASCII letters/units — every value uses interactive alien glyphs.
+ *
+ * @param {{ type: string, count?: number }} diagram
+ * @param {{
+ *   tok: (id: string, opts?: { compact?: boolean, size?: string }) => string,
+ *   seq: (ids: string[], opts?: { compact?: boolean, tight?: boolean }) => string,
+ * }} h
+ * @returns {string}
+ */
+function renderDiagram(diagram, h) {
+  if (!diagram) return '';
+  const { tok, seq } = h;
+  const num = (n, opts = { compact: true }) => seq(intToAlienDigits(n), opts);
+
+  switch (diagram.type) {
+    case 'dots_rosetta': {
+      const samples = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20];
+      const cells = samples.map((n) => `
+        <div class="ra-dot-cell">
+          ${renderDotCluster(n)}
+          <div class="ra-dot-pair">
+            ${tok('eq', { compact: true })}
+            ${num(n, { compact: true })}
+          </div>
+        </div>
+      `).join('');
+      return `<div class="ra-diagram"><div class="ra-dots-grid">${cells}</div></div>`;
+    }
+
+    case 'dots_prompt': {
+      return `<div class="ra-diagram"><div class="ra-dot-prompt-box">${renderDotCluster(diagram.count || 0)}</div></div>`;
+    }
+
+    case 'fraction_bars': {
+      const rows = [
+        { parts: 2, fill: 1, label: ['d1', 'div', 'd2', 'eq', 'd5', 'd0', 'pct'] },
+        { parts: 4, fill: 1, label: ['d1', 'div', 'd4', 'eq', 'd2', 'd5', 'pct'] },
+        { parts: 10, fill: 1, label: ['d1', 'div', 'd1', 'd0', 'eq', 'd1', 'd0', 'pct'] },
+      ];
+      return `
+        <div class="ra-diagram">
+          <div class="ra-frac-list">
+            ${rows.map((r) => `
+              <div class="ra-frac-row">
+                <div>${seq(r.label, { compact: true })}</div>
+                <div class="ra-frac-bar">
+                  ${Array.from({ length: r.parts }, (_, i) => `<span class="ra-frac-seg ${i < r.fill ? 'is-fill' : ''}"></span>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    case 'compound_chart': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <div class="ra-legend-row">
+              <span class="ra-legend-item"><span class="ra-swatch ra-swatch-muted"></span>${seq(['simple', 'add', 'd1', 'd0', 'pct', 'div', 'year'], { compact: true })}</span>
+              <span class="ra-legend-item"><span class="ra-swatch ra-swatch-accent"></span>${seq(['compound', 'add', 'd1', 'd0', 'pct', 'div', 'year'], { compact: true })}</span>
+            </div>
+            <svg class="ra-diag-svg" viewBox="0 0 420 150" aria-hidden="true">
+              <line x1="36" y1="126" x2="394" y2="126" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <line x1="36" y1="22" x2="36" y2="126" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <line x1="36" y1="90" x2="394" y2="90" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+              <line x1="36" y1="54" x2="394" y2="54" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+              <!-- Simple: 100 -> 110 -> 120 -> 130 -->
+              <polyline points="50,112 160,92 270,72 380,52" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <circle cx="50" cy="112" r="4" fill="var(--ink-muted)"/>
+              <circle cx="160" cy="92" r="4" fill="var(--ink-muted)"/>
+              <circle cx="270" cy="72" r="4" fill="var(--ink-muted)"/>
+              <circle cx="380" cy="52" r="4" fill="var(--ink-muted)"/>
+              <!-- Compound: 100 -> 110 -> 121 -> 133.1 -->
+              <path d="M50,112 Q215,96 380,28" fill="none" stroke="var(--accent)" stroke-width="3"/>
+              <circle cx="50" cy="112" r="4.5" fill="var(--accent)"/>
+              <circle cx="160" cy="92" r="4.5" fill="var(--accent)"/>
+              <circle cx="270" cy="64" r="4.5" fill="var(--accent)"/>
+              <circle cx="380" cy="28" r="5" fill="var(--accent)"/>
+            </svg>
+            <div class="ra-table-grid">
+              <div class="ra-table-cell">
+                ${seq(['d0', 'year'], { compact: true })}
+                ${num(100)}
+              </div>
+              <div class="ra-table-cell">
+                ${seq(['d1', 'year'], { compact: true })}
+                ${num(110)}
+              </div>
+              <div class="ra-table-cell">
+                ${seq(['d2', 'year'], { compact: true })}
+                <span class="ra-ch-row"><span class="ra-swatch ra-swatch-muted"></span>${num(120)}</span>
+                <span class="ra-ch-row"><span class="ra-swatch ra-swatch-accent"></span>${num(121)}</span>
+              </div>
+              <div class="ra-table-cell">
+                ${seq(['d3', 'year'], { compact: true })}
+                <span class="ra-ch-row"><span class="ra-swatch ra-swatch-muted"></span>${num(130)}</span>
+                <span class="ra-ch-row"><span class="ra-swatch ra-swatch-accent"></span>${seq(['d1', 'd3', 'd3', 'dot', 'd1'], { compact: true })}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'rule72_table': {
+      const pairs = [
+        [3, 24],
+        [6, 12],
+        [8, 9],
+        [9, 8],
+        [12, 6],
+      ];
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <div class="ra-legend-row">
+              ${seq(['double', 'value', 'arrow', 'year', 'approx', 'd7', 'd2', 'div', 'interest'], { compact: true })}
+            </div>
+            <div class="ra-table-grid">
+              ${pairs.map(([r, y]) => `
+                <div class="ra-table-cell">
+                  ${seq([...intToAlienDigits(r), 'pct'], { compact: true })}
+                  ${tok('arrow', { compact: true })}
+                  ${seq([...intToAlienDigits(y), 'year'], { compact: true })}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'discount_vs_points': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-grid-2">
+            <div class="ra-mini-panel">
+              ${seq(['d2', 'd0', 'pct', 'discount', 'good'], { compact: true })}
+              <svg class="ra-diag-svg" viewBox="0 0 180 42" aria-hidden="true">
+                <rect x="8" y="8" width="164" height="10" rx="3" fill="var(--surface)" stroke="var(--hairline-strong)"/>
+                <rect x="8" y="8" width="131" height="10" rx="3" fill="var(--ok)"/>
+                <rect x="8" y="25" width="164" height="10" rx="3" fill="var(--accent)" opacity="0.7"/>
+              </svg>
+              ${seq(['pay', 'd8', 'd0', 'div', 'get', 'd1', 'd0', 'd0'], { compact: true })}
+              ${seq(['eq', 'd8', 'd0', 'pct'], { compact: true })}
+            </div>
+            <div class="ra-mini-panel">
+              ${seq(['d2', 'd0', 'pct', 'points', 'bad'], { compact: true })}
+              <svg class="ra-diag-svg" viewBox="0 0 180 42" aria-hidden="true">
+                <rect x="8" y="8" width="136" height="10" rx="3" fill="var(--err)"/>
+                <rect x="8" y="25" width="164" height="10" rx="3" fill="var(--accent)" opacity="0.7"/>
+              </svg>
+              ${seq(['pay', 'd1', 'd0', 'd0', 'div', 'get', 'd1', 'd2', 'd0'], { compact: true })}
+              ${seq(['approx', 'd8', 'd3', 'dot', 'd3', 'pct'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'water_states': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <svg class="ra-diag-svg" viewBox="0 0 420 58" aria-hidden="true">
+              <defs>
+                <linearGradient id="raTempGrad" x1="0" x2="1">
+                  <stop offset="0%" stop-color="var(--tag-5)"/>
+                  <stop offset="50%" stop-color="var(--ok)"/>
+                  <stop offset="100%" stop-color="var(--err)"/>
+                </linearGradient>
+              </defs>
+              <rect x="20" y="24" width="380" height="12" rx="6" fill="url(#raTempGrad)" opacity="0.8"/>
+              <line x1="146" y1="12" x2="146" y2="48" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="274" y1="12" x2="274" y2="48" stroke="var(--ink)" stroke-width="2"/>
+            </svg>
+            <div class="ra-thermo-zones">
+              <div class="ra-mini-panel">${seq(['lt', 'd0', 'temp'], { compact: true })}${tok('solid')}</div>
+              <div class="ra-mini-panel">${seq(['d0', 'arrow', 'd1', 'd0', 'd0', 'temp'], { compact: true })}${tok('liquid')}</div>
+              <div class="ra-mini-panel">${seq(['gt', 'd1', 'd0', 'd0', 'temp'], { compact: true })}${tok('gas')}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'ph_cleaning': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <div>
+              <div class="ra-ph-bar"></div>
+              <div class="ra-ph-ticks">
+                ${seq(['d0', 'acid'], { compact: true })}
+                ${seq(['d7', 'neutral'], { compact: true })}
+                ${seq(['d1', 'd4', 'alkali'], { compact: true })}
+              </div>
+            </div>
+            <div class="ra-grid-3">
+              <div class="ra-mini-panel">
+                ${seq(['limescale', 'add', 'acid'], { compact: true })}
+                ${seq(['arrow', 'clean'], { compact: true })}
+              </div>
+              <div class="ra-mini-panel">
+                ${seq(['grease', 'add', 'alkali'], { compact: true })}
+                ${seq(['arrow', 'clean'], { compact: true })}
+              </div>
+              <div class="ra-mini-panel">
+                ${seq(['mix', 'acid', 'and', 'alkali'], { compact: true })}
+                ${seq(['arrow', 'neutral', 'not', 'clean'], { compact: true })}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'microbe_growth': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <svg class="ra-diag-svg" viewBox="0 0 420 110" aria-hidden="true">
+              <line x1="24" y1="92" x2="396" y2="92" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <path d="M24,88 L80,82 Q155,8 235,12 Q305,22 335,88 L396,90" fill="var(--err)" fill-opacity="0.2" stroke="var(--err)" stroke-width="2.5"/>
+              <line x1="82" y1="16" x2="82" y2="94" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="335" y1="16" x2="335" y2="94" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            </svg>
+            <div class="ra-thermo-zones">
+              <div class="ra-mini-panel">${seq(['lt', 'd4', 'temp', 'good'], { compact: true })}</div>
+              <div class="ra-mini-panel">${seq(['d1', 'd0', 'arrow', 'd6', 'd0', 'bad', 'multiply'], { compact: true })}</div>
+              <div class="ra-mini-panel">${seq(['gt', 'd7', 'd5', 'temp', 'd0', 'good'], { compact: true })}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'outlet_power': {
+      const items = [10, 30, 800, 1000, 1200];
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <div class="ra-legend-row">
+              ${seq(['d1', 'd0', 'd0', 'volt', 'mul', 'd1', 'd5', 'amp', 'eq', 'd1', 'd5', 'd0', 'd0', 'power', 'eq', 'max'], { compact: true })}
+            </div>
+            <div class="ra-grid-5">
+              ${items.map((w) => `
+                <div class="ra-mini-panel">
+                  <svg viewBox="0 0 40 24" width="38" height="22" aria-hidden="true">
+                    <rect x="4" y="8" width="32" height="10" rx="2" fill="var(--surface)" stroke="var(--hairline-strong)"/>
+                    <rect x="4" y="8" width="${Math.max(2, Math.round((w / 1500) * 32))}" height="10" rx="2" fill="${w >= 1000 ? 'var(--err)' : w >= 600 ? 'var(--accent)' : 'var(--ok)'}"/>
+                  </svg>
+                  ${seq([...intToAlienDigits(w), 'power'], { compact: true })}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'heat_pump': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-grid-2">
+            <div class="ra-mini-panel">
+              ${seq(['heat_move', 'good'], { compact: true })}
+              <svg class="ra-diag-svg" viewBox="0 0 180 48" aria-hidden="true">
+                <rect x="8" y="10" width="44" height="12" rx="3" fill="var(--accent)"/>
+                <rect x="8" y="28" width="132" height="12" rx="3" fill="var(--ok)"/>
+              </svg>
+              ${seq(['d1', 'd0', 'd0', 'energy', 'arrow', 'd3', 'd0', 'd0', 'hot'], { compact: true })}
+            </div>
+            <div class="ra-mini-panel">
+              ${tok('heat_make', { compact: true })}
+              <svg class="ra-diag-svg" viewBox="0 0 180 48" aria-hidden="true">
+                <rect x="8" y="10" width="132" height="12" rx="3" fill="var(--err)"/>
+                <rect x="8" y="28" width="132" height="12" rx="3" fill="var(--ink-muted)"/>
+              </svg>
+              ${seq(['d3', 'd0', 'd0', 'energy', 'arrow', 'd3', 'd0', 'd0', 'hot'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'thunder_dist': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <svg class="ra-diag-svg" viewBox="0 0 420 92" aria-hidden="true">
+              <path d="M50 38A16 16 0 0 1 78 28A14 14 0 0 1 94 46H50A10 10 0 0 1 50 38Z" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+              <path d="M72 46L62 62H74L64 78" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="100" y1="36" x2="352" y2="36" stroke="var(--accent)" stroke-width="2"/>
+              <path d="M100 58Q114 44 128 58T156 58T184 58T212 58T240 58T268 58T296 58T324 58T352 58" fill="none" stroke="var(--tag-5)" stroke-width="2"/>
+              <circle cx="372" cy="40" r="7" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+              <path d="M372 47V70M360 55H384M372 70L362 84M372 70L382 84" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div class="ra-legend-row">
+              ${seq(['d1', 'sec', 'sound', 'eq', 'd3', 'd4', 'd0', 'dist'], { compact: true })}
+              ${seq(['d3', 'sec', 'sound', 'eq', 'd1', 'd0', 'd2', 'd0', 'dist'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'nutrition_cards': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-grid-3">
+            <div class="ra-mini-panel">${tok('carb')}${seq(['d1', 'mass', 'eq', 'd4', 'kcal'], { compact: true })}</div>
+            <div class="ra-mini-panel">${tok('protein')}${seq(['d1', 'mass', 'eq', 'd4', 'kcal'], { compact: true })}</div>
+            <div class="ra-mini-panel">${tok('fat')}${seq(['d1', 'mass', 'eq', 'd9', 'kcal'], { compact: true })}</div>
+          </div>
+        </div>`;
+    }
+
+    case 'caffeine_decay': {
+      const steps = [
+        { h: 0, p: '100', w: 100 },
+        { h: 5, p: '50', w: 50 },
+        { h: 10, p: '25', w: 25 },
+        { h: 15, p: '12.5', w: 12.5 },
+      ];
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <svg class="ra-diag-svg" viewBox="0 0 420 118" aria-hidden="true">
+              <line x1="32" y1="100" x2="394" y2="100" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <path d="M40,18 Q130,62 160,59 T280,80 T390,90" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+              <circle cx="40" cy="18" r="4.5" fill="var(--accent)"/>
+              <circle cx="160" cy="59" r="4.5" fill="var(--accent)"/>
+              <circle cx="280" cy="80" r="4.5" fill="var(--accent)"/>
+              <circle cx="390" cy="90" r="4.5" fill="var(--accent)"/>
+            </svg>
+            <div class="ra-table-grid">
+              ${steps.map((s) => `
+                <div class="ra-table-cell">
+                  ${seq([...intToAlienDigits(s.h), 'hour'], { compact: true })}
+                  ${s.p.includes('.')
+                    ? seq(['d1', 'd2', 'dot', 'd5', 'pct'], { compact: true })
+                    : seq([...intToAlienDigits(Number(s.p)), 'pct'], { compact: true })}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'circadian_cycle': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-grid-2">
+            <div class="ra-mini-panel">
+              ${tok('light')}
+              ${seq(['hormone', 'down', 'arrow', 'awake'], { compact: true })}
+            </div>
+            <div class="ra-mini-panel">
+              ${tok('dark')}
+              ${seq(['hormone', 'up', 'arrow', 'sleep', 'good'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'mean_median_bars': {
+      const renderBars = (vals, maxH, medIdx, outIdx) => `
+        <div class="ra-bar-group">
+          ${vals.map((v, i) => `
+            <div class="ra-bar-col">
+              <div class="ra-bar-rect ${i === outIdx ? 'is-outlier' : i === medIdx ? 'is-med' : ''}" style="height:${Math.max(8, Math.round((v / maxH) * 76))}px"></div>
+            </div>
+          `).join('')}
+        </div>`;
+      return `
+        <div class="ra-diagram">
+          <div class="ra-grid-2">
+            <div class="ra-mini-panel">
+              ${renderBars([2, 3, 3, 4, 8], 10, 2, -1)}
+              ${seq(['mean', 'eq', 'd4'], { compact: true })}
+              ${seq(['median', 'eq', 'd3'], { compact: true })}
+            </div>
+            <div class="ra-mini-panel">
+              ${renderBars([2, 3, 3, 4, 88], 88, 2, 4)}
+              ${seq(['mean', 'eq', 'd2', 'd0', 'outlier'], { compact: true })}
+              ${seq(['median', 'eq', 'd3'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'causal_and_bayes': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-grid-2">
+            <div class="ra-mini-panel">
+              ${seq(['temp', 'up'], { compact: true })}
+              <svg viewBox="0 0 180 42" width="160" height="38" aria-hidden="true">
+                <path d="M90 4L40 34M90 4L140 34" stroke="var(--accent)" stroke-width="2.2" fill="none"/>
+                <line x1="56" y1="36" x2="124" y2="36" stroke="var(--err)" stroke-width="1.8" stroke-dasharray="4 4"/>
+              </svg>
+              ${seq(['food', 'cold', 'correlate', 'neq', 'cause', 'water', 'bad'], { compact: true })}
+            </div>
+            <div class="ra-mini-panel">
+              ${seq(['group', 'd1', 'd0', 'd0', 'd0'], { compact: true })}
+              <div class="ra-legend-row">
+                ${seq(['sick', 'd1', 'd0', 'arrow', 'd9', 'positive'], { compact: true })}
+              </div>
+              <div class="ra-legend-row">
+                ${seq(['healthy', 'd9', 'd9', 'd0', 'arrow', 'd9', 'd9', 'positive'], { compact: true })}
+              </div>
+              ${seq(['if', 'positive', 'arrow', 'sick', 'approx', 'd8', 'dot', 'd3', 'pct'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    case 'cosmic_message': {
+      return `
+        <div class="ra-diagram">
+          <div class="ra-chart-row">
+            <svg class="ra-diag-svg" viewBox="0 0 420 90" aria-hidden="true">
+              <circle cx="62" cy="45" r="22" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+              <ellipse cx="62" cy="45" rx="34" ry="8" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4"/>
+              <circle cx="358" cy="45" r="22" fill="none" stroke="var(--ok)" stroke-width="2.4"/>
+              <path d="M104 45Q210 10 318 45" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-dasharray="5 5"/>
+              <path d="M104 45Q210 80 318 45" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-dasharray="5 5"/>
+              <circle cx="210" cy="45" r="5" fill="var(--accent)" class="ra-star-pulse"/>
+            </svg>
+            <div class="ra-legend-row">
+              ${seq(['we', 'message', 'arrow', 'you', 'observe', 'arrow', 'know'], { compact: true })}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    default:
+      return '';
+  }
+}
+
+// ── src/ui/app.js ──
+// Universal geometric icon paths (zero text, zero letters)
+const ICON_LOCK = '<svg class="ra-svg ra-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ICON_SOUND_ON = '<svg class="ra-svg ra-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_SOUND_OFF = '<svg class="ra-svg ra-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+const ICON_SEARCH = '<svg class="ra-svg ra-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const ICON_PEN = '<svg class="ra-svg ra-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+const ICON_PEN_OFF = '<svg class="ra-svg ra-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/></svg>';
+const ICON_EXPORT = '<svg class="ra-svg ra-svg-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg>';
+const ICON_IMPORT = '<svg class="ra-svg ra-svg-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 17v3h16v-3"/></svg>';
+const ICON_RESET = '<svg class="ra-svg ra-svg-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+const ICON_BACKSPACE = '<svg class="ra-svg ra-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-7 7 7 7h12V5z"/><path d="M12 9l5 6M17 9l-5 6"/></svg>';
+const ICON_CLOSE = '<svg class="ra-svg ra-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICON_CHECK = '<svg class="ra-svg ra-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const ICON_STAR = '<svg class="ra-svg ra-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>';
+
+const TAG_NUMS = [1, 2, 3, 4, 5];
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function isCoarsePointer() {
+  try {
+    return window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  } catch {
+    return false;
+  }
+}
+function mountRosettaArchive(root) {
+  let state = loadState();
+  let selectedGlyph = null;
+  let sheetOpen = false;
+  let activePuzzleId = null;
+  let activeSlotIdx = 0;
+  /** @type {Record<string, (string|null)[]>} */
+  const drafts = {};
+  /** @type {Record<string, 'ok'|'err'|''>} */
+  const feedback = {};
+  let pickerTab = 'chapter'; // 'chapter' | 'all'
+  let pickerQuery = '';
+  let lexQuery = '';
+  let lexChapter = -1; // -1 = all
+  let lexTag = 0; // 0 = all, 1..5 = color tag
+  let lexAnnoFilter = 'all'; // 'all' | 'done' | 'empty'
+  let modal = null; // null | 'save' | 'ending'
+  let resetArmed = false;
+  let toastTimer = null;
+  let toastGlyph = '';
+  let toastKind = 'ok';
+  let flashTarget = null; // { docId, lineIdx, kind }
+  let activeDocId = null;
+  let importInputEl = null;
+  let inspectorAnchor = null; // { top, bottom, centerX } in document coordinates
+  let modalTopPx = 72;
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+  }
+  applyTheme();
+
+  function persist() {
+    saveState(state);
+  }
+
+  function clampActiveChapter() {
+    const unlocked = getUnlockedCount(state.solved);
+    if (state.activeChapter >= unlocked) state.activeChapter = unlocked - 1;
+    if (state.activeChapter < 0) state.activeChapter = 0;
+  }
+
+  function ensureDraft(puzzle) {
+    if (!drafts[puzzle.id]) {
+      if (Array.isArray(state.solved[puzzle.id])) {
+        drafts[puzzle.id] = [...state.solved[puzzle.id]];
+      } else {
+        drafts[puzzle.id] = Array(puzzle.answer.length).fill(null);
+      }
+    }
+    return drafts[puzzle.id];
+  }
+
+  function showToast(glyphId, kind = 'ok') {
+    toastGlyph = glyphId;
+    toastKind = kind;
+    if (toastTimer) clearTimeout(toastTimer);
+    renderToastOnly();
+    toastTimer = setTimeout(() => {
+      toastGlyph = '';
+      renderToastOnly();
+    }, 1800);
+  }
+
+  function renderToastOnly() {
+    const existing = root.querySelector('.ra-toast');
+    if (existing) existing.remove();
+    if (!toastGlyph) return;
+    const el = document.createElement('div');
+    el.className = 'ra-toast';
+    if (toastKind === 'err') {
+      el.style.borderColor = 'var(--err)';
+      el.style.color = 'var(--err)';
+    }
+    el.innerHTML = `${toastKind === 'ok' ? ICON_CHECK : ICON_CLOSE}${renderGlyphSvg(toastGlyph, 'ra-svg-sm')}`;
+    root.appendChild(el);
+  }
+
+  /** Helper: renders a single interactive glyph button */
+  function tok(id, opts = {}) {
+    if (!GLYPH_MAP[id]) return '';
+    const note = state.notes[id] || '';
+    const tag = state.tags[id] || 0;
+    const classes = ['ra-tok'];
+    if (opts.compact) classes.push('ra-tok-compact');
+    if (tag) classes.push(`tag-${tag}`);
+    if (selectedGlyph === id) classes.push('is-selected');
+    const dot = tag ? `<span class="ra-tok-dot tag-dot-${tag}"></span>` : '';
+    const ruby = note ? `<span class="ra-tok-ruby">${escapeHtml(note)}</span>` : '<span class="ra-tok-ruby"></span>';
+    const sizeCls = opts.size ? `ra-svg-${opts.size}` : '';
+    return `<button type="button" class="${classes.join(' ')}" data-glyph-id="${id}">${dot}${renderGlyphSvg(id, sizeCls)}${ruby}</button>`;
+  }
+
+  /** Helper: renders a glyph sequence with automatic ligature grouping for consecutive digits */
+  function seq(ids, opts = {}) {
+    const parts = [];
+    let i = 0;
+    while (i < ids.length) {
+      const cur = ids[i];
+      if (typeof cur === 'object' && cur !== null && cur.sep) {
+        parts.push('<span class="ra-sep" aria-hidden="true"></span>');
+        i += 1;
+      } else if (typeof cur === 'string' && DIGIT_IDS.has(cur)) {
+        const group = [];
+        while (i < ids.length && typeof ids[i] === 'string' && DIGIT_IDS.has(ids[i])) {
+          group.push(tok(ids[i], opts));
+          i += 1;
+        }
+        if (group.length > 1) {
+          parts.push(`<span class="ra-num-group">${group.join('')}</span>`);
+        } else {
+          parts.push(group[0]);
+        }
+      } else {
+        parts.push(tok(cur, opts));
+        i += 1;
+      }
+    }
+    return `<span class="ra-seq ${opts.tight ? 'ra-seq-tight' : ''}">${parts.join('')}</span>`;
+  }
+
+  /** Updates live note ruby across the entire DOM without losing focus/IME inside inspector input */
+  function syncGlyphMetaInDom(id) {
+    const note = state.notes[id] || '';
+    const tag = state.tags[id] || 0;
+    const escaped = escapeHtml(note);
+
+    root.querySelectorAll(`[data-glyph-id="${id}"]`).forEach((el) => {
+      for (const n of TAG_NUMS) el.classList.toggle(`tag-${n}`, tag === n);
+      const ruby = el.querySelector('.ra-tok-ruby');
+      if (ruby) ruby.innerHTML = escaped;
+      let dot = el.querySelector('.ra-tok-dot');
+      if (tag) {
+        if (!dot) {
+          dot = document.createElement('span');
+          el.prepend(dot);
+        }
+        dot.className = `ra-tok-dot tag-dot-${tag}`;
+      } else if (dot) {
+        dot.remove();
+      }
+    });
+
+    root.querySelectorAll(`[data-filled-id="${id}"]`).forEach((el) => {
+      const ruby = el.querySelector('.ra-tok-ruby');
+      if (ruby) ruby.innerHTML = escaped;
+    });
+
+    root.querySelectorAll(`[data-pick-id="${id}"]`).forEach((el) => {
+      const ruby = el.querySelector('.ra-tok-ruby');
+      if (ruby) ruby.innerHTML = escaped;
+    });
+
+    root.querySelectorAll(`[data-lex-id="${id}"]`).forEach((el) => {
+      for (const n of TAG_NUMS) el.classList.toggle(`tag-${n}`, tag === n);
+      const noteEl = el.querySelector('.ra-lex-note');
+      if (noteEl) noteEl.innerHTML = escaped;
+      let dot = el.querySelector('.ra-tok-dot');
+      if (tag) {
+        if (!dot) {
+          dot = document.createElement('span');
+          el.prepend(dot);
+        }
+        dot.className = `ra-tok-dot tag-dot-${tag}`;
+      } else if (dot) {
+        dot.remove();
+      }
+    });
+
+    const box = root.querySelector('.ra-insp-glyph-box');
+    if (box && selectedGlyph === id) {
+      for (const n of TAG_NUMS) box.classList.toggle(`tag-${n}`, tag === n);
+    }
+  }
+
+  function setLinkedHighlight(id) {
+    root.querySelectorAll('.is-linked').forEach((el) => el.classList.remove('is-linked'));
+    if (!id) return;
+    root.querySelectorAll(`[data-glyph-id="${id}"]`).forEach((el) => el.classList.add('is-linked'));
+  }
+
+  function renderHeader(unlockedCount) {
+    const complete = isGameComplete(state.solved);
+    const chButtons = CHAPTERS.map((ch, idx) => {
+      const unlocked = idx < unlockedCount;
+      const prog = getChapterProgress(ch, state.solved);
+      const cls = ['ra-ch-btn'];
+      if (state.activeView === 'archive' && state.activeChapter === idx) cls.push('is-active');
+      if (prog.complete) cls.push('is-complete');
+      const pips = Array.from({ length: prog.total }, (_, i) => `<span class="ra-pip ${i < prog.solved ? 'is-done' : ''}"></span>`).join('');
+      return `
+        <button type="button" class="${cls.join(' ')}" data-action="select-chapter" data-chapter-idx="${idx}" ${unlocked ? '' : 'disabled'}>
+          <span class="ra-ch-row">
+            ${unlocked ? renderGlyphSvg(ch.iconGlyph, 'ra-svg-xs') : ICON_LOCK}
+            ${renderGlyphSvg(`d${idx + 1}`, 'ra-svg-xs')}
+          </span>
+          <span class="ra-ch-pips">${pips}</span>
+        </button>`;
+    }).join('');
+
+    return `
+      <header class="ra-header">
+        <div class="ra-header-left">
+          <button type="button" class="ra-brand" data-action="go-archive">
+            ${renderGlyphSvg('world', 'ra-svg-sm')}
+          </button>
+          <nav class="ra-header-chapters">${chButtons}</nav>
+        </div>
+        <div class="ra-header-right">
+          <button type="button" class="ra-icon-btn ${state.activeView === 'archive' ? 'is-active' : ''}" data-action="go-archive">
+            ${renderGlyphSvg('ui_archive', 'ra-svg-sm')}
+          </button>
+          <button type="button" class="ra-icon-btn ${state.activeView === 'lexicon' ? 'is-active' : ''}" data-action="go-lexicon">
+            ${renderGlyphSvg('ui_lexicon', 'ra-svg-sm')}
+          </button>
+          ${complete ? `<button type="button" class="ra-icon-btn is-ok" data-action="open-ending">${ICON_STAR}</button>` : ''}
+          <button type="button" class="ra-icon-btn" data-action="toggle-theme">
+            ${renderGlyphSvg('ui_theme', 'ra-svg-sm')}
+          </button>
+          <button type="button" class="ra-icon-btn ${state.sound ? '' : 'is-muted'}" data-action="toggle-sound">
+            ${state.sound ? ICON_SOUND_ON : ICON_SOUND_OFF}
+          </button>
+          <button type="button" class="ra-icon-btn" data-action="open-save">
+            ${renderGlyphSvg('ui_save', 'ra-svg-sm')}
+          </button>
+        </div>
+      </header>`;
+  }
+
+  function renderPicker(chapter, unlockedCount) {
+    const chSet = getChapterGlyphIds(chapter);
+    const { ordered } = getDiscoveredGlyphs(unlockedCount);
+    const q = pickerQuery.trim().toLowerCase();
+
+    let candidates = ordered.filter((g) => (pickerTab === 'chapter' ? chSet.has(g.id) : true));
+    if (q) {
+      candidates = ordered.filter((g) => (state.notes[g.id] || '').toLowerCase().includes(q));
+    }
+
+    const items = candidates.map((g) => {
+      const note = state.notes[g.id] || '';
+      const tag = state.tags[g.id] || 0;
+      return `
+        <button type="button" class="ra-pick-btn ${tag ? `tag-${tag}` : ''}" data-action="pick-glyph" data-pick-id="${g.id}">
+          ${renderGlyphSvg(g.id, 'ra-svg-sm')}
+          <span class="ra-tok-ruby">${escapeHtml(note)}</span>
+        </button>`;
+    }).join('');
+
+    return `
+      <div class="ra-picker" data-picker-root="1">
+        <div class="ra-picker-bar">
+          <div class="ra-picker-tabs">
+            <button type="button" class="ra-icon-btn ${pickerTab === 'chapter' && !q ? 'is-active' : ''}" data-action="picker-tab" data-tab="chapter">
+              ${renderGlyphSvg('ui_chapter', 'ra-svg-xs')}
+            </button>
+            <button type="button" class="ra-icon-btn ${pickerTab === 'all' && !q ? 'is-active' : ''}" data-action="picker-tab" data-tab="all">
+              ${renderGlyphSvg('total', 'ra-svg-xs')}
+            </button>
+            <label class="ra-note-row">
+              ${ICON_SEARCH}
+              <input type="text" class="ra-input" data-role="picker-search" value="${escapeHtml(pickerQuery)}" autocomplete="off" spellcheck="false" />
+            </label>
+          </div>
+          <div class="ra-picker-tabs">
+            <button type="button" class="ra-icon-btn" data-action="slot-backspace">${ICON_BACKSPACE}</button>
+            <button type="button" class="ra-icon-btn" data-action="close-picker">${ICON_CLOSE}</button>
+          </div>
+        </div>
+        <div class="ra-picker-grid">${items}</div>
+      </div>`;
+  }
+
+  function renderPuzzle(chapter, puzzle, docId, pIdx, unlockedCount) {
+    const solvedArr = state.solved[puzzle.id];
+    const isSolved = Array.isArray(solvedArr);
+    const draft = ensureDraft(puzzle);
+    const isActive = !isSolved && activePuzzleId === puzzle.id;
+    const fb = feedback[puzzle.id] || '';
+    const allFilled = draft.every((x) => typeof x === 'string' && x.length > 0);
+    const isFlashed = flashTarget && flashTarget.docId === docId && flashTarget.lineIdx === pIdx && flashTarget.kind === 'puzzle';
+
+    const prefixHtml = puzzle.prefix ? seq(puzzle.prefix, { compact: true }) : '';
+    const diagHtml = puzzle.diagram ? renderDiagram(puzzle.diagram, { tok, seq }) : '';
+
+    // Group prompt tokens cleanly while rendering interactive slots
+    const promptParts = [];
+    let i = 0;
+    const pTokens = puzzle.prompt || [];
+    while (i < pTokens.length) {
+      const t = pTokens[i];
+      if (typeof t === 'object' && t !== null && t.sep) {
+        promptParts.push('<span class="ra-sep" aria-hidden="true"></span>');
+        i += 1;
+      } else if (typeof t === 'string' && DIGIT_IDS.has(t)) {
+        const group = [];
+        while (i < pTokens.length && typeof pTokens[i] === 'string' && DIGIT_IDS.has(pTokens[i])) {
+          group.push(tok(pTokens[i], { compact: true }));
+          i += 1;
+        }
+        promptParts.push(group.length > 1 ? `<span class="ra-num-group">${group.join('')}</span>` : group[0]);
+      } else if (typeof t === 'object' && t !== null && Number.isInteger(t.slot)) {
+        const sIdx = t.slot;
+        const val = isSolved ? solvedArr[sIdx] : draft[sIdx];
+        const sCls = ['ra-slot'];
+        if (val) sCls.push('is-filled');
+        if (isSolved) sCls.push('is-solved');
+        else if (isActive && activeSlotIdx === sIdx) sCls.push('is-active');
+        const note = val ? (state.notes[val] || '') : '';
+        promptParts.push(`
+          <button type="button" class="${sCls.join(' ')}" data-action="focus-slot" data-puzzle-id="${puzzle.id}" data-slot-idx="${sIdx}" ${val ? `data-filled-id="${val}"` : ''} ${isSolved ? 'disabled' : ''}>
+            ${val ? `${renderGlyphSvg(val, 'ra-svg-sm')}${note ? `<span class="ra-tok-ruby">${escapeHtml(note)}</span>` : '<span class="ra-tok-ruby"></span>'}` : renderGlyphSvg('qmark', 'ra-svg-xs')}
+          </button>`);
+        i += 1;
+      } else {
+        promptParts.push(tok(t, { compact: true }));
+        i += 1;
+      }
+    }
+
+    const cls = ['ra-puzzle'];
+    if (isSolved) cls.push('is-solved');
+    if (fb === 'err') cls.push('is-error');
+    if (isFlashed) cls.push('is-flash');
+
+    return `
+      <div class="${cls.join(' ')}" data-puzzle-id="${puzzle.id}" data-anchor="puzzle-${docId}-${pIdx}">
+        ${diagHtml}
+        <div class="ra-puzzle-row">
+          <div class="ra-puzzle-prompt">
+            ${prefixHtml}
+            ${promptParts.join('')}
+          </div>
+          <div class="ra-puzzle-actions">
+            ${!isSolved && draft.some(Boolean)
+              ? `<button type="button" class="ra-icon-btn" data-action="clear-puzzle" data-puzzle-id="${puzzle.id}">${renderGlyphSvg('ui_clear', 'ra-svg-xs')}</button>`
+              : ''}
+            <button type="button" class="ra-verify-btn" data-action="verify-puzzle" data-puzzle-id="${puzzle.id}" ${isSolved || !allFilled ? 'disabled' : ''}>
+              ${isSolved ? ICON_CHECK : renderGlyphSvg('ui_verify', 'ra-svg-sm')}
+            </button>
+          </div>
+        </div>
+        ${isActive ? renderPicker(chapter, unlockedCount) : ''}
+      </div>`;
+  }
+
+  function renderArchiveView(unlockedCount) {
+    const ch = CHAPTERS[state.activeChapter];
+    const prog = getChapterProgress(ch, state.solved);
+    const gStats = getGlobalStats(state.solved);
+
+    const docTabs = ch.docs.map((d, i) => {
+      const done = (d.puzzles || []).every((p) => Array.isArray(state.solved[p.id]));
+      const cls = ['ra-doc-tab'];
+      if (activeDocId === d.id) cls.push('is-active');
+      if (done) cls.push('is-done');
+      return `
+        <button type="button" class="${cls.join(' ')}" data-action="scroll-doc" data-doc-id="${d.id}">
+          ${seq([`d${state.activeChapter + 1}`, 'dot', `d${i + 1}`], { compact: true })}
+          ${done ? `<span class="ra-doc-dot is-solved"></span>` : `<span class="ra-doc-dot"></span>`}
+        </button>`;
+    }).join('');
+
+    const docsHtml = ch.docs.map((doc, dIdx) => {
+      const diagHtml = doc.diagram ? renderDiagram(doc.diagram, { tok, seq }) : '';
+      const linesHtml = (doc.lines || []).map((line, lIdx) => {
+        const isFlashed = flashTarget && flashTarget.docId === doc.id && flashTarget.lineIdx === lIdx && flashTarget.kind === 'line';
+        return `
+          <div class="ra-line ${isFlashed ? 'is-flash' : ''}" data-anchor="line-${doc.id}-${lIdx}">
+            <span class="ra-line-marker"></span>
+            ${seq(line)}
+          </div>`;
+      }).join('');
+      const puzzlesHtml = (doc.puzzles || []).map((p, pIdx) => renderPuzzle(ch, p, doc.id, pIdx, unlockedCount)).join('');
+      const dots = (doc.puzzles || []).map((p) => `<span class="ra-doc-dot ${Array.isArray(state.solved[p.id]) ? 'is-solved' : ''}"></span>`).join('');
+
+      return `
+        <article class="ra-doc" id="doc-${doc.id}">
+          <div class="ra-doc-head">
+            <div class="ra-ch-row" style="gap:10px;min-width:0;flex-wrap:wrap;">
+              <span class="ra-doc-index">${seq([`d${state.activeChapter + 1}`, 'dot', `d${dIdx + 1}`], { compact: true })}</span>
+              ${seq(doc.titleGlyphs || [], { tight: true })}
+            </div>
+            <div class="ra-doc-status">${dots}</div>
+          </div>
+          ${diagHtml}
+          <div class="ra-lines">${linesHtml}</div>
+          <div class="ra-puzzles">${puzzlesHtml}</div>
+        </article>`;
+    }).join('');
+
+    return `
+      <main class="ra-main">
+        <div class="ra-chapter-head">
+          <div class="ra-chapter-id">
+            <span class="ra-chapter-badge">
+              ${renderGlyphSvg(ch.iconGlyph, 'ra-svg-md')}
+              ${renderGlyphSvg(`d${state.activeChapter + 1}`, 'ra-svg-md')}
+            </span>
+            <span class="ra-progress-pill">
+              ${seq(intToAlienDigits(prog.solved), { compact: true })}
+              ${renderGlyphSvg('div', 'ra-svg-xs')}
+              ${seq(intToAlienDigits(prog.total), { compact: true })}
+            </span>
+            <span class="ra-progress-pill" style="opacity:0.75;">
+              ${renderGlyphSvg('total', 'ra-svg-xs')}
+              ${seq(intToAlienDigits(gStats.solved), { compact: true })}
+              ${renderGlyphSvg('div', 'ra-svg-xs')}
+              ${seq(intToAlienDigits(gStats.total), { compact: true })}
+            </span>
+          </div>
+          <div class="ra-doc-tabs">${docTabs}</div>
+        </div>
+        <div class="ra-doc-list">${docsHtml}</div>
+      </main>`;
+  }
+
+  function renderLexiconView(unlockedCount) {
+    const { ordered, firstChapter } = getDiscoveredGlyphs(unlockedCount);
+    const q = lexQuery.trim().toLowerCase();
+
+    const filtered = ordered.filter((g) => {
+      if (lexChapter >= 0 && firstChapter.get(g.id) !== lexChapter) return false;
+      if (lexTag > 0 && (state.tags[g.id] || 0) !== lexTag) return false;
+      const note = state.notes[g.id] || '';
+      if (lexAnnoFilter === 'done' && !note) return false;
+      if (lexAnnoFilter === 'empty' && note) return false;
+      if (q && !note.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const chFilters = [
+      `<button type="button" class="ra-icon-btn ${lexChapter === -1 ? 'is-active' : ''}" data-action="lex-chapter" data-ch="-1">${renderGlyphSvg('total', 'ra-svg-xs')}</button>`,
+      ...Array.from({ length: unlockedCount }, (_, i) => `
+        <button type="button" class="ra-icon-btn ${lexChapter === i ? 'is-active' : ''}" data-action="lex-chapter" data-ch="${i}">${renderGlyphSvg(`d${i + 1}`, 'ra-svg-xs')}</button>
+      `),
+    ].join('');
+
+    const tagFilters = [
+      `<button type="button" class="ra-tag-clear ${lexTag === 0 ? 'is-active' : ''}" data-action="lex-tag" data-tag="0">${ICON_CLOSE}</button>`,
+      ...TAG_NUMS.map((n) => `<button type="button" class="ra-tag-btn tag-dot-${n} ${lexTag === n ? 'is-active' : ''}" data-action="lex-tag" data-tag="${n}"></button>`),
+    ].join('');
+
+    const cards = filtered.map((g) => {
+      const note = state.notes[g.id] || '';
+      const tag = state.tags[g.id] || 0;
+      const cls = ['ra-lex-card'];
+      if (tag) cls.push(`tag-${tag}`);
+      if (selectedGlyph === g.id) cls.push('is-selected');
+      const defHtml = (g.def || []).map((d) => renderGlyphSvg(d, 'ra-svg-xs')).join('');
+      return `
+        <button type="button" class="${cls.join(' ')}" data-glyph-id="${g.id}" data-lex-id="${g.id}">
+          ${tag ? `<span class="ra-tok-dot tag-dot-${tag}"></span>` : ''}
+          ${renderGlyphSvg(g.id, 'ra-svg-lg')}
+          <span class="ra-lex-note">${escapeHtml(note)}</span>
+          <span class="ra-lex-def">${defHtml}</span>
+        </button>`;
+    }).join('');
+
+    return `
+      <main class="ra-main">
+        <div class="ra-lex-controls">
+          <div class="ra-lex-filters">
+            <label class="ra-note-row">
+              ${ICON_SEARCH}
+              <input type="text" class="ra-input" data-role="lex-search" value="${escapeHtml(lexQuery)}" autocomplete="off" spellcheck="false" />
+            </label>
+            <div class="ra-tags-row">${tagFilters}</div>
+            <div class="ra-ch-row" style="gap:4px;">
+              <button type="button" class="ra-icon-btn ${lexAnnoFilter === 'all' ? 'is-active' : ''}" data-action="lex-anno" data-anno="all">${renderGlyphSvg('total', 'ra-svg-xs')}</button>
+              <button type="button" class="ra-icon-btn ${lexAnnoFilter === 'done' ? 'is-active' : ''}" data-action="lex-anno" data-anno="done">${ICON_PEN}</button>
+              <button type="button" class="ra-icon-btn ${lexAnnoFilter === 'empty' ? 'is-active' : ''}" data-action="lex-anno" data-anno="empty">${ICON_PEN_OFF}</button>
+            </div>
+          </div>
+          <div class="ra-ch-row" style="gap:4px;overflow-x:auto;">${chFilters}</div>
+        </div>
+        <div class="ra-lex-grid">${cards}</div>
+      </main>`;
+  }
+
+  function renderInspector(unlockedCount) {
+    const scrimCls = sheetOpen && selectedGlyph ? 'ra-sheet-scrim is-open' : 'ra-sheet-scrim';
+    const asideCls = sheetOpen && selectedGlyph ? 'ra-inspector is-open' : 'ra-inspector';
+
+    if (!selectedGlyph || !GLYPH_MAP[selectedGlyph]) {
+      return `
+        <div class="${scrimCls}" data-action="dismiss-inspector"></div>
+        <aside class="${asideCls}">
+          <div class="ra-inspector-empty">
+            ${renderGlyphSvg('observe', 'ra-svg-xl')}
+            ${renderGlyphSvg('qmark', 'ra-svg-lg')}
+          </div>
+        </aside>`;
+    }
+
+    const g = GLYPH_MAP[selectedGlyph];
+    const note = state.notes[selectedGlyph] || '';
+    const tag = state.tags[selectedGlyph] || 0;
+    const conc = buildConcordance(unlockedCount);
+    const occs = (conc[selectedGlyph] || []).slice(0, 28);
+
+    const tagDots = [
+      `<button type="button" class="ra-tag-clear" data-action="set-tag" data-tag="0">${ICON_CLOSE}</button>`,
+      ...TAG_NUMS.map((n) => `<button type="button" class="ra-tag-btn tag-dot-${n} ${tag === n ? 'is-active' : ''}" data-action="set-tag" data-tag="${n}"></button>`),
+    ].join('');
+
+    const defHtml = seq(g.def || [], { compact: true, tight: true });
+
+    const occHtml = occs.map((o) => {
+      const preview = o.preview.slice(0, 7).map((pid) => renderGlyphSvg(pid, 'ra-svg-xs')).join('');
+      return `
+        <button type="button" class="ra-occ-item" data-action="jump-occ" data-ch="${o.chapterIdx}" data-doc="${o.docId}" data-line="${o.lineIdx}" data-kind="${o.kind}">
+          <span class="ra-occ-ch">${renderGlyphSvg(`d${o.chapterIdx + 1}`, 'ra-svg-xs')}</span>
+          <span class="ra-occ-preview">${preview}</span>
+        </button>`;
+    }).join('');
+
+    return `
+      <div class="${scrimCls}" data-action="dismiss-inspector"></div>
+      <aside class="${asideCls}">
+        <div class="ra-insp-head">
+          <div class="ra-insp-glyph-box ${tag ? `tag-${tag}` : ''}">
+            ${renderGlyphSvg(g.id, 'ra-svg-xl')}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+            <button type="button" class="ra-icon-btn ra-insp-close" data-action="close-inspector">${ICON_CLOSE}</button>
+            <div class="ra-tags-row">${tagDots}</div>
+          </div>
+        </div>
+
+        <div class="ra-insp-section">
+          <div class="ra-note-row">
+            ${ICON_PEN}
+            <input type="text" class="ra-note-input" data-role="note-input" value="${escapeHtml(note)}" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="ra-insp-section">
+          <div class="ra-ch-row" style="gap:6px;color:var(--ink-muted);">
+            ${renderGlyphSvg('ui_lexicon', 'ra-svg-xs')}
+            ${renderGlyphSvg('eq', 'ra-svg-xs')}
+          </div>
+          <div class="ra-def-box">${defHtml}</div>
+        </div>
+
+        <div class="ra-insp-section">
+          <div class="ra-ch-row" style="gap:6px;color:var(--ink-muted);">
+            ${renderGlyphSvg('observe', 'ra-svg-xs')}
+            ${seq(intToAlienDigits(occs.length), { compact: true })}
+          </div>
+          <div class="ra-occ-list">${occHtml}</div>
+        </div>
+      </aside>`;
+  }
+
+  function renderSaveModal() {
+    return `
+      <div class="ra-backdrop" data-action="close-modal">
+        <div class="ra-modal" data-stop-prop="1">
+          <div class="ra-modal-head">
+            <span class="ra-ch-row" style="gap:6px;color:var(--accent);">
+              ${renderGlyphSvg('ui_save', 'ra-svg-md')}
+            </span>
+            <button type="button" class="ra-icon-btn" data-action="close-modal">${ICON_CLOSE}</button>
+          </div>
+          <div class="ra-modal-grid">
+            <button type="button" class="ra-modal-action" data-action="export-save">
+              ${ICON_EXPORT}
+              ${renderGlyphSvg('up', 'ra-svg-xs')}
+            </button>
+            <button type="button" class="ra-modal-action" data-action="import-save">
+              ${ICON_IMPORT}
+              ${renderGlyphSvg('down', 'ra-svg-xs')}
+            </button>
+            <button type="button" class="ra-modal-action ${resetArmed ? 'is-armed' : ''}" data-action="reset-save">
+              ${ICON_RESET}
+              ${resetArmed ? renderGlyphSvg('qmark', 'ra-svg-xs') : renderGlyphSvg('ui_clear', 'ra-svg-xs')}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderEndingModal() {
+    const gStats = getGlobalStats(state.solved);
+    const nodes = CHAPTERS.map((ch, idx) => {
+      const angle = (idx / CHAPTERS.length) * Math.PI * 2 - Math.PI / 2;
+      const cx = Math.round(220 + Math.cos(angle) * 116);
+      const cy = Math.round(140 + Math.sin(angle) * 86);
+      return { cx, cy, icon: ch.iconGlyph };
+    });
+    const edges = nodes.map((n, i) => {
+      const next = nodes[(i + 1) % nodes.length];
+      return `<line x1="${n.cx}" y1="${n.cy}" x2="${next.cx}" y2="${next.cy}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.5"/>`;
+    }).join('');
+    const spokes = nodes.map((n) => `<line x1="220" y1="140" x2="${n.cx}" y2="${n.cy}" stroke="var(--ok)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"/>`).join('');
+    const stars = nodes.map((n, i) => `
+      <circle cx="${n.cx}" cy="${n.cy}" r="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" class="ra-star-pulse" style="animation-delay:${i * 0.35}s"/>
+      <g transform="translate(${n.cx - 11},${n.cy - 11})" color="var(--accent)">
+        <svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${GLYPH_MAP[n.icon].svg}</svg>
+      </g>`).join('');
+
+    return `
+      <div class="ra-backdrop" data-action="close-modal">
+        <div class="ra-modal ra-ending-modal" data-stop-prop="1">
+          <div class="ra-modal-head" style="width:100%;">
+            <span class="ra-ch-row" style="gap:6px;color:var(--ok);">
+              ${ICON_STAR}
+              ${seq(['we', 'message', 'you'], { compact: true })}
+            </span>
+            <button type="button" class="ra-icon-btn" data-action="close-modal">${ICON_CLOSE}</button>
+          </div>
+          <svg class="ra-starmap" viewBox="0 0 440 280" aria-hidden="true">
+            <circle cx="220" cy="140" r="96" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 5"/>
+            <circle cx="220" cy="140" r="32" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+            ${edges}
+            ${spokes}
+            ${stars}
+            <circle cx="220" cy="140" r="8" fill="var(--ok)" class="ra-star-pulse"/>
+          </svg>
+          <div>${seq(['we', 'message', 'eq', 'total', 'true'], { tight: true })}</div>
+          <div class="ra-progress-pill" style="color:var(--ok);border-color:var(--ok);">
+            ${seq(intToAlienDigits(gStats.solved), { compact: true })}
+            ${renderGlyphSvg('div', 'ra-svg-xs')}
+            ${seq(intToAlienDigits(gStats.total), { compact: true })}
+            ${ICON_CHECK}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    clampActiveChapter();
+    const unlockedCount = getUnlockedCount(state.solved);
+
+    // Preserve active input focus & cursor when re-rendering picker/lexicon search
+    const activeEl = document.activeElement;
+    const activeRole = activeEl && activeEl.dataset ? activeEl.dataset.role : null;
+    const selStart = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+
+    root.innerHTML = `
+      ${renderHeader(unlockedCount)}
+      <div class="ra-workspace">
+        ${state.activeView === 'lexicon' ? renderLexiconView(unlockedCount) : renderArchiveView(unlockedCount)}
+        ${renderInspector(unlockedCount)}
+      </div>
+      ${modal === 'save' ? renderSaveModal() : modal === 'ending' ? renderEndingModal() : ''}
+    `;
+
+    // Re-attach hidden file input for JSON import
+    if (!importInputEl) {
+      importInputEl = document.createElement('input');
+      importInputEl.type = 'file';
+      importInputEl.accept = 'application/json';
+      importInputEl.style.display = 'none';
+      importInputEl.addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = parseImportedState(String(reader.result || ''));
+            applyTheme();
+            persist();
+            Object.keys(drafts).forEach((k) => delete drafts[k]);
+            activePuzzleId = null;
+            selectedGlyph = null;
+            modal = null;
+            playSound('unlock', state.sound);
+            render();
+            showToast('ui_save', 'ok');
+          } catch {
+            playSound('verify_fail', state.sound);
+            showToast('bad', 'err');
+          }
+          importInputEl.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+    root.appendChild(importInputEl);
+
+    if (toastGlyph) renderToastOnly();
+
+    if (activeRole) {
+      const next = root.querySelector(`[data-role="${activeRole}"]`);
+      if (next) {
+        try { next.focus({ preventScroll: true }); } catch { next.focus(); }
+        if (selStart !== null && typeof next.setSelectionRange === 'function') {
+          try { next.setSelectionRange(selStart, selStart); } catch {}
+        }
+      }
+    }
+
+    positionOverlays(false);
+  }
+
+  function positionOverlays(scrollIntoViewFlag) {
+    const docW = document.documentElement.clientWidth || window.innerWidth;
+    const docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+    const headerEl = root.querySelector('.ra-header');
+    const headerH = headerEl ? headerEl.offsetHeight : 60;
+
+    if (docW <= 900 && sheetOpen && selectedGlyph) {
+      const insp = root.querySelector('.ra-inspector.is-open');
+      if (insp) {
+        const popW = insp.offsetWidth || Math.min(352, docW - 20);
+        const popH = insp.offsetHeight || 340;
+        const anchor = inspectorAnchor || {
+          top: window.scrollY + headerH + 12,
+          bottom: window.scrollY + headerH + 12,
+          centerX: docW / 2,
+        };
+        const left = Math.max(10, Math.min(anchor.centerX - popW / 2, docW - popW - 10));
+        let top = anchor.bottom + 10;
+        if (top + popH > docH - 16 && anchor.top - popH - 10 >= headerH + 8) {
+          top = anchor.top - popH - 10;
+        }
+        top = Math.max(headerH + 8, Math.min(top, Math.max(headerH + 8, docH - popH - 12)));
+        insp.style.setProperty('--insp-left', `${Math.round(left)}px`);
+        insp.style.setProperty('--insp-top', `${Math.round(top)}px`);
+        if (scrollIntoViewFlag) {
+          try {
+            insp.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          } catch {}
+        }
+      }
+    }
+
+    if (modal) {
+      const backdrop = root.querySelector('.ra-backdrop');
+      if (backdrop) {
+        const isTallAutoFrame = window.innerHeight > 1100 && docH <= window.innerHeight + 80;
+        if (isTallAutoFrame || docW <= 900) {
+          backdrop.classList.add('is-anchored');
+          const top = Math.max(headerH + 16, Math.min(modalTopPx, Math.max(headerH + 16, docH - 360)));
+          backdrop.style.setProperty('--modal-top', `${Math.round(top)}px`);
+        } else {
+          backdrop.classList.remove('is-anchored');
+        }
+      }
+    }
+  }
+
+  function selectGlyph(id, shouldFocusNote = true, anchorEl = null) {
+    if (!GLYPH_MAP[id]) return;
+    if (anchorEl && !anchorEl.closest('.ra-inspector')) {
+      const r = anchorEl.getBoundingClientRect();
+      inspectorAnchor = {
+        top: r.top + window.scrollY,
+        bottom: r.bottom + window.scrollY,
+        centerX: r.left + r.width / 2 + window.scrollX,
+      };
+    }
+    selectedGlyph = id;
+    sheetOpen = true;
+    playSound('click', state.sound);
+    render();
+    positionOverlays(true);
+    if (shouldFocusNote && !isCoarsePointer()) {
+      const noteEl = root.querySelector('[data-role="note-input"]');
+      if (noteEl) {
+        try { noteEl.focus({ preventScroll: true }); } catch { noteEl.focus(); }
+        const len = noteEl.value.length;
+        try { noteEl.setSelectionRange(len, len); } catch {}
+      }
+    }
+  }
+
+  function findPuzzleById(pid) {
+    for (const ch of CHAPTERS) {
+      for (const doc of ch.docs) {
+        for (const p of doc.puzzles || []) {
+          if (p.id === pid) return { chapter: ch, doc, puzzle: p };
+        }
+      }
+    }
+    return null;
+  }
+
+  function verifyActivePuzzle(pid) {
+    const found = findPuzzleById(pid);
+    if (!found) return;
+    const { chapter, puzzle } = found;
+    if (Array.isArray(state.solved[pid])) return;
+    const draft = ensureDraft(puzzle);
+    if (!draft.every(Boolean)) return;
+
+    const ok = draft.length === puzzle.answer.length && draft.every((g, i) => g === puzzle.answer[i]);
+    if (ok) {
+      const prevUnlocked = getUnlockedCount(state.solved);
+      const prevComplete = isGameComplete(state.solved);
+      state.solved[pid] = [...draft];
+      feedback[pid] = 'ok';
+      activePuzzleId = null;
+      persist();
+      const nextUnlocked = getUnlockedCount(state.solved);
+      const nowComplete = isGameComplete(state.solved);
+
+      if (nowComplete && !prevComplete) {
+        state.endingSeen = true;
+        persist();
+        modal = 'ending';
+        playSound('unlock', state.sound);
+      } else if (nextUnlocked > prevUnlocked) {
+        playSound('unlock', state.sound);
+        showToast(CHAPTERS[nextUnlocked - 1].iconGlyph, 'ok');
+      } else {
+        playSound('verify_ok', state.sound);
+        showToast('true', 'ok');
+      }
+      render();
+      // Brief visual feedback pulse on chapter completion
+      void chapter;
+    } else {
+      feedback[pid] = 'err';
+      playSound('verify_fail', state.sound);
+      const el = root.querySelector(`.ra-puzzle[data-puzzle-id="${pid}"]`);
+      if (el) {
+        el.classList.remove('is-error');
+        void el.offsetWidth;
+        el.classList.add('is-error');
+        setTimeout(() => {
+          feedback[pid] = '';
+          el.classList.remove('is-error');
+        }, 420);
+      }
+    }
+  }
+
+  function placeGlyphInActiveSlot(glyphId) {
+    if (!activePuzzleId) return;
+    const found = findPuzzleById(activePuzzleId);
+    if (!found) return;
+    const { puzzle } = found;
+    if (Array.isArray(state.solved[puzzle.id])) return;
+    const draft = ensureDraft(puzzle);
+    draft[activeSlotIdx] = glyphId;
+    playSound('slot', state.sound);
+    // Advance to next empty slot (or next slot)
+    const nextEmpty = draft.findIndex((x, i) => i > activeSlotIdx && !x);
+    if (nextEmpty !== -1) {
+      activeSlotIdx = nextEmpty;
+    } else {
+      const anyEmpty = draft.findIndex((x) => !x);
+      if (anyEmpty !== -1) activeSlotIdx = anyEmpty;
+    }
+    render();
+  }
+
+  function backspaceActiveSlot() {
+    if (!activePuzzleId) return;
+    const found = findPuzzleById(activePuzzleId);
+    if (!found) return;
+    const draft = ensureDraft(found.puzzle);
+    if (draft[activeSlotIdx]) {
+      draft[activeSlotIdx] = null;
+    } else if (activeSlotIdx > 0) {
+      activeSlotIdx -= 1;
+      draft[activeSlotIdx] = null;
+    }
+    playSound('click', state.sound);
+    render();
+  }
+
+  // ── Event Delegation ──────────────────────────────────────────────────────
+  root.addEventListener('pointerover', (e) => {
+    const t = e.target.closest('[data-glyph-id]');
+    if (t) setLinkedHighlight(t.dataset.glyphId);
+  });
+  root.addEventListener('pointerout', (e) => {
+    const t = e.target.closest('[data-glyph-id]');
+    if (t) setLinkedHighlight(null);
+  });
+
+  root.addEventListener('input', (e) => {
+    const role = e.target && e.target.dataset ? e.target.dataset.role : '';
+    if (role === 'note-input' && selectedGlyph) {
+      const val = e.target.value;
+      if (val.trim()) state.notes[selectedGlyph] = val;
+      else delete state.notes[selectedGlyph];
+      persist();
+      syncGlyphMetaInDom(selectedGlyph);
+    } else if (role === 'picker-search') {
+      pickerQuery = e.target.value;
+      updatePickerGridOnly();
+    } else if (role === 'lex-search') {
+      lexQuery = e.target.value;
+      updateLexGridOnly();
+    }
+  });
+
+  function updatePickerGridOnly() {
+    const grid = root.querySelector('.ra-picker-grid');
+    if (!grid) return;
+    const unlockedCount = getUnlockedCount(state.solved);
+    const ch = CHAPTERS[state.activeChapter];
+    const chSet = getChapterGlyphIds(ch);
+    const { ordered } = getDiscoveredGlyphs(unlockedCount);
+    const q = pickerQuery.trim().toLowerCase();
+    const candidates = q
+      ? ordered.filter((g) => (state.notes[g.id] || '').toLowerCase().includes(q))
+      : ordered.filter((g) => (pickerTab === 'chapter' ? chSet.has(g.id) : true));
+    grid.innerHTML = candidates.map((g) => {
+      const note = state.notes[g.id] || '';
+      const tag = state.tags[g.id] || 0;
+      return `
+        <button type="button" class="ra-pick-btn ${tag ? `tag-${tag}` : ''}" data-action="pick-glyph" data-pick-id="${g.id}">
+          ${renderGlyphSvg(g.id, 'ra-svg-sm')}
+          <span class="ra-tok-ruby">${escapeHtml(note)}</span>
+        </button>`;
+    }).join('');
+  }
+
+  function updateLexGridOnly() {
+    const grid = root.querySelector('.ra-lex-grid');
+    if (!grid) return;
+    const unlockedCount = getUnlockedCount(state.solved);
+    const { ordered, firstChapter } = getDiscoveredGlyphs(unlockedCount);
+    const q = lexQuery.trim().toLowerCase();
+    const filtered = ordered.filter((g) => {
+      if (lexChapter >= 0 && firstChapter.get(g.id) !== lexChapter) return false;
+      if (lexTag > 0 && (state.tags[g.id] || 0) !== lexTag) return false;
+      const note = state.notes[g.id] || '';
+      if (lexAnnoFilter === 'done' && !note) return false;
+      if (lexAnnoFilter === 'empty' && note) return false;
+      if (q && !note.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    grid.innerHTML = filtered.map((g) => {
+      const note = state.notes[g.id] || '';
+      const tag = state.tags[g.id] || 0;
+      const cls = ['ra-lex-card'];
+      if (tag) cls.push(`tag-${tag}`);
+      if (selectedGlyph === g.id) cls.push('is-selected');
+      const defHtml = (g.def || []).map((d) => renderGlyphSvg(d, 'ra-svg-xs')).join('');
+      return `
+        <button type="button" class="${cls.join(' ')}" data-glyph-id="${g.id}" data-lex-id="${g.id}">
+          ${tag ? `<span class="ra-tok-dot tag-dot-${tag}"></span>` : ''}
+          ${renderGlyphSvg(g.id, 'ra-svg-lg')}
+          <span class="ra-lex-note">${escapeHtml(note)}</span>
+          <span class="ra-lex-def">${defHtml}</span>
+        </button>`;
+    }).join('');
+  }
+
+  root.addEventListener('click', (e) => {
+    const actionEl = e.target.closest('[data-action]');
+    const glyphEl = e.target.closest('[data-glyph-id]');
+
+    // Clicking backdrop closes modal (ignoring clicks inside modal card)
+    if (actionEl && actionEl.dataset.action === 'close-modal') {
+      if (e.target.closest('[data-stop-prop="1"]') && !e.target.closest('.ra-icon-btn')) {
+        return;
+      }
+      modal = null;
+      resetArmed = false;
+      playSound('click', state.sound);
+      render();
+      return;
+    }
+
+    if (actionEl) {
+      const act = actionEl.dataset.action;
+      switch (act) {
+        case 'select-chapter': {
+          const idx = Number(actionEl.dataset.chapterIdx);
+          if (idx < getUnlockedCount(state.solved)) {
+            state.activeChapter = idx;
+            state.activeView = 'archive';
+            activePuzzleId = null;
+            activeDocId = null;
+            persist();
+            playSound('click', state.sound);
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        case 'go-archive':
+          state.activeView = 'archive';
+          persist();
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'go-lexicon':
+          state.activeView = 'lexicon';
+          persist();
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'toggle-theme':
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          persist();
+          playSound('click', state.sound);
+          return;
+        case 'toggle-sound':
+          state.sound = !state.sound;
+          persist();
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'open-save': {
+          const r = actionEl.getBoundingClientRect();
+          modalTopPx = Math.max(72, r.bottom + window.scrollY + 12);
+          modal = 'save';
+          resetArmed = false;
+          playSound('click', state.sound);
+          render();
+          return;
+        }
+        case 'open-ending': {
+          const r = actionEl.getBoundingClientRect();
+          modalTopPx = Math.max(72, r.bottom + window.scrollY + 12);
+          modal = 'ending';
+          playSound('unlock', state.sound);
+          render();
+          return;
+        }
+        case 'scroll-doc': {
+          const docId = actionEl.dataset.docId;
+          activeDocId = docId;
+          render();
+          const el = document.getElementById(`doc-${docId}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          playSound('click', state.sound);
+          return;
+        }
+        case 'focus-slot': {
+          const pid = actionEl.dataset.puzzleId;
+          const sIdx = Number(actionEl.dataset.slotIdx);
+          activePuzzleId = pid;
+          activeSlotIdx = sIdx;
+          playSound('click', state.sound);
+          render();
+          return;
+        }
+        case 'pick-glyph': {
+          placeGlyphInActiveSlot(actionEl.dataset.pickId);
+          return;
+        }
+        case 'picker-tab': {
+          pickerTab = actionEl.dataset.tab;
+          pickerQuery = '';
+          playSound('click', state.sound);
+          render();
+          return;
+        }
+        case 'slot-backspace':
+          backspaceActiveSlot();
+          return;
+        case 'close-picker':
+          activePuzzleId = null;
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'clear-puzzle': {
+          const pid = actionEl.dataset.puzzleId;
+          const found = findPuzzleById(pid);
+          if (found && !Array.isArray(state.solved[pid])) {
+            drafts[pid] = Array(found.puzzle.answer.length).fill(null);
+            activeSlotIdx = 0;
+            playSound('click', state.sound);
+            render();
+          }
+          return;
+        }
+        case 'verify-puzzle':
+          verifyActivePuzzle(actionEl.dataset.puzzleId);
+          return;
+        case 'close-inspector':
+        case 'dismiss-inspector':
+          sheetOpen = false;
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'set-tag': {
+          if (!selectedGlyph) return;
+          const tag = Number(actionEl.dataset.tag);
+          if (tag >= 1 && tag <= 5) state.tags[selectedGlyph] = tag;
+          else delete state.tags[selectedGlyph];
+          persist();
+          playSound('note', state.sound);
+          render();
+          return;
+        }
+        case 'jump-occ': {
+          const chIdx = Number(actionEl.dataset.ch);
+          const docId = actionEl.dataset.doc;
+          const lineIdx = Number(actionEl.dataset.line);
+          const kind = actionEl.dataset.kind;
+          state.activeChapter = chIdx;
+          state.activeView = 'archive';
+          activeDocId = docId;
+          sheetOpen = false;
+          flashTarget = { docId, lineIdx, kind };
+          persist();
+          playSound('click', state.sound);
+          render();
+          requestAnimationFrame(() => {
+            const target = root.querySelector(`[data-anchor="${kind}-${docId}-${lineIdx}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          setTimeout(() => {
+            flashTarget = null;
+          }, 1300);
+          return;
+        }
+        case 'lex-chapter':
+          lexChapter = Number(actionEl.dataset.ch);
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'lex-tag':
+          lexTag = Number(actionEl.dataset.tag);
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'lex-anno':
+          lexAnnoFilter = actionEl.dataset.anno;
+          playSound('click', state.sound);
+          render();
+          return;
+        case 'export-save': {
+          try {
+            const blob = new Blob([exportStateJson(state)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rosetta-archive-save.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            playSound('verify_ok', state.sound);
+            showToast('ui_save', 'ok');
+          } catch {
+            playSound('verify_fail', state.sound);
+          }
+          return;
+        }
+        case 'import-save':
+          if (importInputEl) importInputEl.click();
+          return;
+        case 'reset-save':
+          if (!resetArmed) {
+            resetArmed = true;
+            playSound('click', state.sound);
+            render();
+            return;
+          }
+          state = createDefaultState();
+          applyTheme();
+          persist();
+          Object.keys(drafts).forEach((k) => delete drafts[k]);
+          selectedGlyph = null;
+          activePuzzleId = null;
+          sheetOpen = false;
+          modal = null;
+          resetArmed = false;
+          playSound('verify_fail', state.sound);
+          render();
+          showToast('d0', 'ok');
+          return;
+        default:
+          break;
+      }
+    }
+
+    if (glyphEl && glyphEl.dataset.glyphId) {
+      selectGlyph(glyphEl.dataset.glyphId, true, glyphEl);
+    }
+  });
+
+  // Keyboard shortcuts when editing puzzle slots
+  window.addEventListener('keydown', (e) => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+    const inInput = tag === 'input' || tag === 'textarea';
+
+    if (e.key === 'Escape') {
+      if (modal) {
+        modal = null;
+        resetArmed = false;
+        render();
+      } else if (activePuzzleId) {
+        activePuzzleId = null;
+        render();
+      } else if (sheetOpen) {
+        sheetOpen = false;
+        render();
+      }
+      return;
+    }
+
+    if (inInput || !activePuzzleId) return;
+    const found = findPuzzleById(activePuzzleId);
+    if (!found || Array.isArray(state.solved[activePuzzleId])) return;
+
+    if (e.key === 'Backspace') {
+      e.preventDefault();
+      backspaceActiveSlot();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      activeSlotIdx = Math.max(0, activeSlotIdx - 1);
+      render();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      activeSlotIdx = Math.min(found.puzzle.answer.length - 1, activeSlotIdx + 1);
+      render();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      verifyActivePuzzle(activePuzzleId);
+    }
+  });
+
+  render();
+}
+
+// ── src/main.js ──
+const root = document.getElementById('app');
+if (root) {
+  mountRosettaArchive(root);
+}
+})();
+</script>
+</body>
+</html>

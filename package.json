@@ -1,0 +1,15 @@
+{
+  "name": "glypho",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4173",
+    "build": "vite build",
+    "verify": "node scripts/verify.mjs",
+    "build:single": "node scripts/build-single.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
