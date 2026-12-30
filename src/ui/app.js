@@ -753,7 +753,15 @@ export function mountRosettaArchive(root) {
       }
     }
 
+    syncStickyTop();
     positionOverlays();
+  }
+
+  function syncStickyTop() {
+    const headerEl = root.querySelector('.ra-header');
+    if (headerEl) {
+      root.style.setProperty('--sticky-top', `${headerEl.offsetHeight}px`);
+    }
   }
 
   function positionOverlays() {
@@ -1253,6 +1261,50 @@ export function mountRosettaArchive(root) {
       verifyActivePuzzle(activePuzzleId);
     }
   });
+
+  window.addEventListener('resize', () => {
+    syncStickyTop();
+    positionOverlays();
+  });
+
+  // Guard against mobile browsers forcing scroll jumps when focusing the note input
+  let lockedScrollY = null;
+  let unlockTimer = null;
+  const clearScrollLock = () => {
+    lockedScrollY = null;
+    if (unlockTimer) {
+      clearTimeout(unlockTimer);
+      unlockTimer = null;
+    }
+  };
+  const restoreLockedScroll = () => {
+    if (lockedScrollY === null) return;
+    if (Math.abs(window.scrollY - lockedScrollY) > 2) {
+      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+    }
+  };
+  window.addEventListener('touchmove', clearScrollLock, { passive: true });
+  window.addEventListener('wheel', clearScrollLock, { passive: true });
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
+      lockedScrollY = window.scrollY;
+      if (unlockTimer) clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(clearScrollLock, 420);
+    }
+  });
+  root.addEventListener('focusin', (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
+      if (lockedScrollY === null) lockedScrollY = window.scrollY;
+      requestAnimationFrame(restoreLockedScroll);
+      setTimeout(restoreLockedScroll, 90);
+      setTimeout(restoreLockedScroll, 240);
+      if (unlockTimer) clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(clearScrollLock, 420);
+    }
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', restoreLockedScroll);
+  }
 
   render();
 }
