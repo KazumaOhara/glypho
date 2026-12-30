@@ -694,7 +694,9 @@ export function mountRosettaArchive(root) {
     clampActiveChapter();
     const unlockedCount = getUnlockedCount(state.solved);
 
-    // Preserve active input focus & cursor when re-rendering picker/lexicon search
+    // Preserve active input focus, cursor, and .ra-main scroll position across re-renders
+    const prevMain = root.querySelector('.ra-main');
+    const savedMainScroll = prevMain ? prevMain.scrollTop : 0;
     const activeEl = document.activeElement;
     const activeRole = activeEl && activeEl.dataset ? activeEl.dataset.role : null;
     const selStart = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
@@ -707,6 +709,9 @@ export function mountRosettaArchive(root) {
       </div>
       ${modal === 'save' ? renderSaveModal() : modal === 'ending' ? renderEndingModal() : ''}
     `;
+
+    const nextMain = root.querySelector('.ra-main');
+    if (nextMain && savedMainScroll > 0) nextMain.scrollTop = savedMainScroll;
 
     // Re-attach hidden file input for JSON import
     if (!importInputEl) {
@@ -1016,6 +1021,8 @@ export function mountRosettaArchive(root) {
             persist();
             playSound('click', state.sound);
             render();
+            const mainEl = root.querySelector('.ra-main');
+            if (mainEl) mainEl.scrollTop = 0;
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
@@ -1266,45 +1273,6 @@ export function mountRosettaArchive(root) {
     syncStickyTop();
     positionOverlays();
   });
-
-  // Guard against mobile browsers forcing scroll jumps when focusing the note input
-  let lockedScrollY = null;
-  let unlockTimer = null;
-  const clearScrollLock = () => {
-    lockedScrollY = null;
-    if (unlockTimer) {
-      clearTimeout(unlockTimer);
-      unlockTimer = null;
-    }
-  };
-  const restoreLockedScroll = () => {
-    if (lockedScrollY === null) return;
-    if (Math.abs(window.scrollY - lockedScrollY) > 2) {
-      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
-    }
-  };
-  window.addEventListener('touchmove', clearScrollLock, { passive: true });
-  window.addEventListener('wheel', clearScrollLock, { passive: true });
-  root.addEventListener('pointerdown', (e) => {
-    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
-      lockedScrollY = window.scrollY;
-      if (unlockTimer) clearTimeout(unlockTimer);
-      unlockTimer = setTimeout(clearScrollLock, 420);
-    }
-  });
-  root.addEventListener('focusin', (e) => {
-    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
-      if (lockedScrollY === null) lockedScrollY = window.scrollY;
-      requestAnimationFrame(restoreLockedScroll);
-      setTimeout(restoreLockedScroll, 90);
-      setTimeout(restoreLockedScroll, 240);
-      if (unlockTimer) clearTimeout(unlockTimer);
-      unlockTimer = setTimeout(clearScrollLock, 420);
-    }
-  });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', restoreLockedScroll);
-  }
 
   render();
 }

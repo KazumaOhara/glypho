@@ -1512,14 +1512,38 @@ textarea:focus-visible {
 
 /* ── Responsive (< 900px Mobile / Tablet / Side-pane) ────────────────────── */
 @media (max-width: 900px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ra-app {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ra-header {
+    position: static;
+    flex-shrink: 0;
+  }
+
   .ra-workspace {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - var(--header-h));
+    overflow: hidden;
   }
 
   .ra-main {
-    padding: 14px 14px 64px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 14px 14px 48px;
   }
 
   .ra-doc {
@@ -1528,11 +1552,12 @@ textarea:focus-visible {
 
   .ra-inspector {
     order: -1;
-    position: sticky;
-    top: var(--sticky-top, 58px);
+    position: relative;
+    top: auto;
     left: auto;
     right: auto;
     bottom: auto;
+    flex-shrink: 0;
     width: 100%;
     height: auto;
     max-height: none;
@@ -4530,7 +4555,9 @@ function mountRosettaArchive(root) {
     clampActiveChapter();
     const unlockedCount = getUnlockedCount(state.solved);
 
-    // Preserve active input focus & cursor when re-rendering picker/lexicon search
+    // Preserve active input focus, cursor, and .ra-main scroll position across re-renders
+    const prevMain = root.querySelector('.ra-main');
+    const savedMainScroll = prevMain ? prevMain.scrollTop : 0;
     const activeEl = document.activeElement;
     const activeRole = activeEl && activeEl.dataset ? activeEl.dataset.role : null;
     const selStart = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
@@ -4543,6 +4570,9 @@ function mountRosettaArchive(root) {
       </div>
       ${modal === 'save' ? renderSaveModal() : modal === 'ending' ? renderEndingModal() : ''}
     `;
+
+    const nextMain = root.querySelector('.ra-main');
+    if (nextMain && savedMainScroll > 0) nextMain.scrollTop = savedMainScroll;
 
     // Re-attach hidden file input for JSON import
     if (!importInputEl) {
@@ -4852,6 +4882,8 @@ function mountRosettaArchive(root) {
             persist();
             playSound('click', state.sound);
             render();
+            const mainEl = root.querySelector('.ra-main');
+            if (mainEl) mainEl.scrollTop = 0;
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
@@ -5102,45 +5134,6 @@ function mountRosettaArchive(root) {
     syncStickyTop();
     positionOverlays();
   });
-
-  // Guard against mobile browsers forcing scroll jumps when focusing the note input
-  let lockedScrollY = null;
-  let unlockTimer = null;
-  const clearScrollLock = () => {
-    lockedScrollY = null;
-    if (unlockTimer) {
-      clearTimeout(unlockTimer);
-      unlockTimer = null;
-    }
-  };
-  const restoreLockedScroll = () => {
-    if (lockedScrollY === null) return;
-    if (Math.abs(window.scrollY - lockedScrollY) > 2) {
-      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
-    }
-  };
-  window.addEventListener('touchmove', clearScrollLock, { passive: true });
-  window.addEventListener('wheel', clearScrollLock, { passive: true });
-  root.addEventListener('pointerdown', (e) => {
-    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
-      lockedScrollY = window.scrollY;
-      if (unlockTimer) clearTimeout(unlockTimer);
-      unlockTimer = setTimeout(clearScrollLock, 420);
-    }
-  });
-  root.addEventListener('focusin', (e) => {
-    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
-      if (lockedScrollY === null) lockedScrollY = window.scrollY;
-      requestAnimationFrame(restoreLockedScroll);
-      setTimeout(restoreLockedScroll, 90);
-      setTimeout(restoreLockedScroll, 240);
-      if (unlockTimer) clearTimeout(unlockTimer);
-      unlockTimer = setTimeout(clearScrollLock, 420);
-    }
-  });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', restoreLockedScroll);
-  }
 
   render();
 }
