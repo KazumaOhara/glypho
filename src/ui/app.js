@@ -546,7 +546,7 @@ export function mountRosettaArchive(root) {
         </div>
         <div class="ra-insp-bar">
           <span class="ra-insp-bar-glyph is-empty">${renderGlyphSvg('observe', 'ra-svg-sm')}</span>
-          <input type="text" class="ra-note-input" data-role="note-input" value="" disabled autocomplete="off" spellcheck="false" />
+          <input type="search" class="ra-note-input" data-role="note-input" value="" disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
         </div>`;
     }
 
@@ -602,7 +602,7 @@ export function mountRosettaArchive(root) {
 
       <div class="ra-insp-bar">
         <span class="ra-insp-bar-glyph ${tag ? `tag-${tag}` : ''}">${renderGlyphSvg(g.id, 'ra-svg-sm')}</span>
-        <input type="text" class="ra-note-input" data-role="note-input" value="${escapeHtml(note)}" autocomplete="off" spellcheck="false" />
+        <input type="search" class="ra-note-input" data-role="note-input" value="${escapeHtml(note)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
         <button type="button" class="ra-icon-btn ra-insp-details-btn ${sheetOpen ? 'is-active' : ''}" data-action="toggle-details">
           ${sheetOpen ? ICON_CLOSE : renderGlyphSvg('ui_lexicon', 'ra-svg-xs')}
         </button>
@@ -1272,6 +1272,28 @@ export function mountRosettaArchive(root) {
   window.addEventListener('resize', () => {
     syncStickyTop();
     positionOverlays();
+  });
+
+  let typingBlurTimer = null;
+  root.addEventListener('focusin', (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
+      if (typingBlurTimer) {
+        clearTimeout(typingBlurTimer);
+        typingBlurTimer = null;
+      }
+      root.classList.add('is-typing');
+    }
+  });
+  root.addEventListener('focusout', (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.role === 'note-input') {
+      if (typingBlurTimer) clearTimeout(typingBlurTimer);
+      typingBlurTimer = setTimeout(() => {
+        const ae = document.activeElement;
+        if (!ae || !ae.dataset || ae.dataset.role !== 'note-input') {
+          root.classList.remove('is-typing');
+        }
+      }, 120);
+    }
   });
 
   render();

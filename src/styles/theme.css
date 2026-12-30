@@ -1502,6 +1502,14 @@ textarea:focus-visible {
 }
 
 /* ── Responsive (< 900px Mobile / Tablet / Side-pane) ────────────────────── */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 @media (max-width: 900px) {
   html, body {
     height: 100%;
@@ -1518,6 +1526,10 @@ textarea:focus-visible {
   .ra-header {
     position: static;
     flex-shrink: 0;
+  }
+
+  .ra-app.is-typing .ra-header {
+    display: none;
   }
 
   .ra-workspace {
